@@ -86,7 +86,7 @@ export default function SeasonalExplorer() {
     <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-6 lg:grid-cols-[1fr_280px] lg:px-8">
       <section>
         <label className="flex items-center gap-3 rounded-2xl border border-sand bg-white px-4"><Search size={20} className="text-sage"/><span className="sr-only">Ürün ara</span><input value={query} onChange={event => update({ q: event.target.value })} placeholder="Elma, ıspanak, brokoli…" className="min-w-0 flex-1 bg-transparent py-4 outline-none" type="search"/></label>
-        <div className="my-5 flex items-center justify-between gap-3"><p role="status" className="text-sm text-stone">{foods.length} ürün{listOnly ? " · alışveriş listemde" : ""}</p><button onClick={() => update({ ay: null, mevsim: null, kategori: null, q: null, liste: null })} className="text-sm text-forest underline underline-offset-4">Filtreleri temizle</button></div>
+        <div className="my-5 flex items-center justify-between gap-3"><p role="status" className="text-sm text-stone">{foods.length} ürün{listOnly ? " · alışveriş listemde" : ""}</p><button onClick={() => update({ ay: null, mevsim: null, kategori: null, q: null, liste: null })} className="inline-flex min-h-11 shrink-0 items-center text-sm text-forest underline underline-offset-4">Filtreleri temizle</button></div>
         <FoodGrid foods={foods}/>
         {!foods.length && <button onClick={() => update({ ay: null, mevsim: null, kategori: null, q: null, liste: null })} className="mx-auto block rounded-full bg-forest px-6 py-3 text-sm text-white">Tüm ürünleri göster</button>}
       </section>

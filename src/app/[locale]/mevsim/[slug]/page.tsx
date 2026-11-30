@@ -10,6 +10,7 @@ import HealthBenefits from "@/components/detail/HealthBenefits";
 import AvailabilityCalendar from "@/components/detail/AvailabilityCalendar";
 import RelatedFoods from "@/components/detail/RelatedFoods";
 import DishIdeas from "@/components/detail/DishIdeas";
+import GrowingTeaser from "@/components/detail/GrowingTeaser";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -63,10 +64,10 @@ export default async function FoodDetailPage({ params }: PageProps) {
       <article className="py-8 md:py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <nav className="mb-6 flex items-center gap-1 text-sm text-stone" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-forest">{t("breadcrumbHome")}</Link>
+          <nav className="mb-6 flex flex-wrap items-center gap-1 text-sm text-stone" aria-label="Breadcrumb">
+            <Link href="/" className="-my-2.5 py-2.5 hover:text-forest">{t("breadcrumbHome")}</Link>
             <ChevronRight size={14} />
-            <Link href="/mevsim" className="hover:text-forest">{t("breadcrumbSeasonal")}</Link>
+            <Link href="/mevsim" className="-my-2.5 py-2.5 hover:text-forest">{t("breadcrumbSeasonal")}</Link>
             <ChevronRight size={14} />
             <span className="font-medium text-bark">{food.name}</span>
           </nav>
@@ -89,6 +90,7 @@ export default async function FoodDetailPage({ params }: PageProps) {
               </div>
             </div>
 
+            <GrowingTeaser food={food} />
             <DishIdeas food={food} />
             <AvailabilityCalendar months={food.months} />
             <RelatedFoods foods={related} />

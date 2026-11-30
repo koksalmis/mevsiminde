@@ -24,10 +24,10 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
   return (
     <>
       {/* Mobile: collapsible */}
-      <div className="rounded-xl bg-white p-4 shadow-sm lg:hidden">
+      <div className="rounded-xl bg-white px-4 py-1 shadow-sm lg:hidden">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex w-full items-center justify-between text-sm font-semibold text-bark"
+          className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-bark"
         >
           {t("tableOfContents")}
           <ChevronDown
@@ -36,13 +36,13 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
           />
         </button>
         {isOpen && (
-          <nav className="mt-3 space-y-2 border-t border-sand pt-3">
+          <nav className="mb-3 border-t border-sand pt-1">
             {items.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 className={cn(
-                  "block text-sm text-stone hover:text-forest",
+                  "block py-2 text-sm text-stone hover:text-forest",
                   item.level > 2 && "pl-4"
                 )}
                 onClick={() => setIsOpen(false)}

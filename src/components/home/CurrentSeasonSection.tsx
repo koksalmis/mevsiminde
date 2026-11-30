@@ -49,7 +49,7 @@ export default function CurrentSeasonSection({ foods, currentMonth }: CurrentSea
         <div className="mt-6 text-center md:hidden">
           <Link
             href={`/mevsim?ay=${currentMonth}`}
-            className="inline-flex items-center gap-1 text-sm font-medium text-forest"
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-forest"
           >
             {t("viewAll")}
             <ArrowRight size={16} />
