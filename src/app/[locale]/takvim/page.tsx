@@ -28,11 +28,19 @@ function CalendarRows({ foods, current, monthName }: { foods: Food[]; current: M
       {MONTHS.map((m) => {
         const inSeason = food.months.includes(m);
         return (
-          <td key={m} className={cn("px-0.5 py-1.5", m === current && "bg-mint/70 print:bg-transparent")}>
+          <td
+            key={m}
+            className={cn(
+              "px-0.5 py-1.5",
+              m === current && "border-x-2 border-forest/40 bg-mint px-1 print:border-0 print:bg-transparent"
+            )}
+          >
             <span
               className={cn(
                 "block h-6 rounded-md",
-                inSeason ? "bg-forest print:border print:border-forest" : "bg-sand/50"
+                inSeason ? "bg-forest print:border print:border-forest" : "bg-sand/50",
+                m === current && inSeason && "h-7 shadow-md ring-2 ring-forest ring-offset-1 ring-offset-mint print:shadow-none print:ring-0",
+                m === current && !inSeason && "bg-white"
               )}
               title={`${food.name} · ${monthName(m)}: ${inSeason ? "mevsiminde" : "mevsimi değil"}`}
             >
@@ -65,12 +73,24 @@ export default async function HarvestCalendarPage() {
         <th
           key={m}
           scope="col"
+          aria-current={m === current ? "date" : undefined}
           className={cn(
-            "px-0.5 pb-2 pt-6 text-center text-xs font-medium",
-            m === current ? "text-forest" : "text-stone"
+            "px-0.5 pb-2 pt-6 text-center align-bottom text-xs font-medium",
+            m === current ? "border-x-2 border-forest/40 bg-mint print:border-0 print:bg-transparent" : "text-stone"
           )}
         >
-          <abbr title={monthName(m)} className="no-underline">{tShort(String(m) as "1")}</abbr>
+          {m === current && (
+            <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-forest print:hidden">Bu ay</span>
+          )}
+          <abbr
+            title={monthName(m)}
+            className={cn(
+              "no-underline",
+              m === current && "inline-block rounded-full bg-forest px-2 py-0.5 font-semibold text-white print:bg-transparent print:text-forest"
+            )}
+          >
+            {tShort(String(m) as "1")}
+          </abbr>
         </th>
       ))}
     </tr>
@@ -110,7 +130,7 @@ export default async function HarvestCalendarPage() {
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone">
         <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded bg-forest" aria-hidden />Mevsiminde</span>
         <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded bg-sand/50" aria-hidden />Mevsimi değil</span>
-        <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded bg-mint" aria-hidden />İçinde bulunduğumuz ay</span>
+        <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded border-x-2 border-forest/40 bg-mint" aria-hidden />İçinde bulunduğumuz ay</span>
       </div>
       <p className="mt-6 max-w-2xl text-xs leading-relaxed text-stone">
         Takvim Türkiye geneli için bir rehberdir; hasat zamanı bölgeye, hava koşullarına ve yetiştirme yöntemine göre birkaç hafta kayabilir.
