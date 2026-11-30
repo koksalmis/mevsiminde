@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllFoods } from "@/lib/foods";
 import { getAllBlogPosts } from "@/lib/blog";
+import { getFoodsWithGuides } from "@/lib/growing";
 
 const BASE_URL = "https://mevsimin.de";
 
@@ -22,6 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const growingPages: MetadataRoute.Sitemap = getFoodsWithGuides().map((f) => ({
+    url: `${BASE_URL}/mevsim/${f.slug}/yetistirme`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   const blogPages: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${BASE_URL}/blog/${p.slug}`,
     lastModified: new Date(p.publishedAt),
@@ -29,5 +37,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...foodPages, ...blogPages];
+  return [...staticPages, ...foodPages, ...growingPages, ...blogPages];
 }

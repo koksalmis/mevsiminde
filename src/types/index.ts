@@ -43,3 +43,54 @@ export interface BlogPost {
   readingTime: number;
   content: string;
 }
+
+/** Yetiştirme takvimi için iklim kuşağı; belirleyici olan son don tarihi ve yaz sıcaklığıdır. */
+export type ClimateZone = "sicak" | "iliman" | "karasal" | "sert" | "guneydogu";
+
+export interface Province {
+  /** Plaka kodu. */
+  code: number;
+  name: string;
+  lat: number;
+  lon: number;
+  zone: ClimateZone;
+}
+
+export interface ZoneCalendar {
+  /** Tohum ekimi (viyole/saksı ya da doğrudan toprağa). */
+  sow?: Month[];
+  /** Fide ya da fidanın toprağa dikimi. */
+  plant?: Month[];
+  harvest: Month[];
+  note?: string;
+}
+
+export interface GrowthStage {
+  title: string;
+  duration: string;
+  description: string;
+}
+
+export interface GrowingPlace {
+  suitable: boolean;
+  summary: string;
+  tips: string[];
+}
+
+export interface GrowingGuide {
+  difficulty: "Kolay" | "Orta" | "Zor";
+  lifespan: string;
+  propagation: string;
+  /** Takvimdeki dikim satırının adı, ör. "Fide dikimi", "Fidan dikimi". */
+  plantLabel: string;
+  timeToHarvest: string;
+  sun: string;
+  water: string;
+  soil: string;
+  intro: string;
+  stages: GrowthStage[];
+  balcony: GrowingPlace;
+  garden: GrowingPlace;
+  calendar: Record<ClimateZone, ZoneCalendar>;
+  problems: { name: string; solution: string }[];
+}

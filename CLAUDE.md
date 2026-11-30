@@ -29,10 +29,17 @@ There is no test suite. Verify changes with `npm run lint`, `npx tsc --noEmit`, 
 - When adding a food, also update `src/lib/food-symbols.ts` (emoji placeholder; `public/images/` files referenced in data do not exist yet) and optionally `src/data/dishes/tr.ts` (`foods: string[]` holds food **ids**).
 - Blog posts: `src/data/blog-posts/tr.ts`, queried via `src/lib/blog.ts`. `content` is Markdown rendered by a small regex converter in `src/app/[locale]/blog/[slug]/page.tsx` (only headings, `**bold**`, `- ` lists; heading ids feed the table of contents). New categories need translations in `messages/tr.json`.
 
+### Growing guides & climate zones
+- Every food has a growing guide (`GrowingGuide` type) at `/mevsim/[slug]/yetistirme`. Guides live in `src/data/growing/tr.ts` (original 15 foods) and `src/data/growing/tr-ek.ts` (later additions), merged in `src/lib/growing.ts`; a food without a guide gets no growing page or teaser (`components/detail/GrowingTeaser`).
+- Sow/plant/harvest months are given per **climate zone**, not per geographic region: `sicak`, `guneydogu`, `iliman`, `karasal`, `sert` (`src/data/climate/zones.ts`, keyed mainly on last-frost date). All 81 provinces map to a zone in `src/data/climate/provinces.ts`. Frost-sensitive crops shift later in cold zones, cool-season crops become winter crops on warm coasts — don't model zones as a fixed month offset. A zone where the crop can't be grown outdoors is `{ harvest: [], note }`; the UI shows the note instead of a calendar.
+- Market months (`FoodBase.months`) stay national; only growing calendars are regional.
+- `components/growing/RegionalCalendar` (client) lets the user pick a province or use browser geolocation → `nearestProvince()` over bundled province centroids (location never leaves the device). The choice is stored in `localStorage` key `mevsiminde-region-v1` via `useRegion()` (same `useSyncExternalStore` pattern as the shopping list, with in-memory fallback).
+- Guide content is drafted, not expert-verified; treat zone calendars as editable data.
+
 ### Routing & i18n
 - All pages live under `src/app/[locale]/`; `src/app/layout.tsx` is a pass-through, the real `<html>` and providers are in `src/app/[locale]/layout.tsx` (NextIntlClientProvider → ShoppingProvider → Navbar/main/Footer).
 - Only `tr` is enabled (`src/i18n/routing.ts`, `Locale` type in `src/types/index.ts`, middleware matcher in `src/middleware.ts`). Many lib calls default to `"tr"` and some UI strings are hard-coded Turkish rather than in `messages/tr.json`. Use `Link`/`useRouter` from `@/i18n/navigation`, not `next/link`.
-- Pages: `/` home, `/mevsim` explorer, `/mevsim/[slug]` food detail, `/takvim` yearly harvest calendar (printable), `/blog`, `/blog/[slug]`. Detail and blog pages are statically generated via `generateStaticParams`. `sitemap.ts`/`robots.ts` hard-code `https://mevsimin.de`.
+- Pages: `/` home, `/mevsim` explorer, `/mevsim/[slug]` food detail, `/mevsim/[slug]/yetistirme` growing guide, `/takvim` yearly harvest calendar (printable), `/blog`, `/blog/[slug]`. Detail and blog pages are statically generated via `generateStaticParams`. `sitemap.ts`/`robots.ts` hard-code `https://mevsimin.de`.
 
 ### Explorer & shopping list (client-side state)
 - `/mevsim` renders `components/planner/SeasonalExplorer` inside `<Suspense>` (needed for `useSearchParams`). Filter state is in the URL and updated with `window.history.replaceState` (no navigation): `ay` (1–12), `mevsim` (spring|summer|autumn|winter), `kategori` (fruit|vegetable), `q` (search, compared with `toLocaleLowerCase("tr")`), `liste=1` (only saved items), `paylas=slug,slug` (shared list import). Month and season are mutually exclusive — setting one clears the other.

@@ -10,6 +10,7 @@ import HealthBenefits from "@/components/detail/HealthBenefits";
 import AvailabilityCalendar from "@/components/detail/AvailabilityCalendar";
 import RelatedFoods from "@/components/detail/RelatedFoods";
 import DishIdeas from "@/components/detail/DishIdeas";
+import GrowingTeaser from "@/components/detail/GrowingTeaser";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -89,6 +90,7 @@ export default async function FoodDetailPage({ params }: PageProps) {
               </div>
             </div>
 
+            <GrowingTeaser food={food} />
             <DishIdeas food={food} />
             <AvailabilityCalendar months={food.months} />
             <RelatedFoods foods={related} />
