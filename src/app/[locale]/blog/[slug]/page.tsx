@@ -103,10 +103,10 @@ export default async function BlogPostPage({ params }: PageProps) {
       <article className="py-8 md:py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <nav className="mb-6 flex items-center gap-1 text-sm text-stone">
-            <Link href="/" className="hover:text-forest">Anasayfa</Link>
+          <nav className="mb-6 flex flex-wrap items-center gap-1 text-sm text-stone">
+            <Link href="/" className="-my-2.5 py-2.5 hover:text-forest">Anasayfa</Link>
             <ChevronRight size={14} />
-            <Link href="/blog" className="hover:text-forest">Blog</Link>
+            <Link href="/blog" className="-my-2.5 py-2.5 hover:text-forest">Blog</Link>
             <ChevronRight size={14} />
             <span className="line-clamp-1 font-medium text-bark">{post.title}</span>
           </nav>

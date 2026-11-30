@@ -95,17 +95,17 @@ export default async function GrowingPage({ params }: PageProps) {
       <article className="py-8 md:py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
           <nav className="mb-6 flex flex-wrap items-center gap-1 text-sm text-stone" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-forest">Anasayfa</Link>
+            <Link href="/" className="-my-2.5 py-2.5 hover:text-forest">Anasayfa</Link>
             <ChevronRight size={14} />
-            <Link href="/mevsim" className="hover:text-forest">Mevsim Takvimi</Link>
+            <Link href="/mevsim" className="-my-2.5 py-2.5 hover:text-forest">Mevsim Takvimi</Link>
             <ChevronRight size={14} />
-            <Link href={`/mevsim/${food.slug}`} className="hover:text-forest">{food.name}</Link>
+            <Link href={`/mevsim/${food.slug}`} className="-my-2.5 py-2.5 hover:text-forest">{food.name}</Link>
             <ChevronRight size={14} />
             <span className="font-medium text-bark">Yetiştirme</span>
           </nav>
 
           <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-            <div className="flex aspect-square w-28 shrink-0 items-center justify-center rounded-2xl bg-mint text-6xl md:w-40 md:text-7xl" aria-hidden>
+            <div className="flex aspect-square w-20 shrink-0 items-center justify-center rounded-2xl bg-mint text-5xl md:w-40 md:text-7xl" aria-hidden>
               {foodSymbol(food.id)}
             </div>
             <div>

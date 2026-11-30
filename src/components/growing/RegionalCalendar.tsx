@@ -137,40 +137,38 @@ export default function RegionalCalendar({ calendar, plantLabel }: RegionalCalen
               </p>
             ) : (
             <>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[34rem] border-separate border-spacing-1 text-xs">
-                <thead>
-                  <tr>
-                    <th className="w-28" />
-                    {MONTHS.map((m) => (
-                      <th
-                        key={m}
-                        scope="col"
-                        className={cn("rounded-md py-1 font-medium", m === current ? "bg-bark text-white" : "text-stone")}
-                      >
-                        {tShort(String(m) as "1")}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.key}>
-                      <th scope="row" className="whitespace-nowrap pr-2 text-left font-medium text-bark">
-                        {r.label}
-                      </th>
-                      {MONTHS.map((m) => {
-                        const on = calendar[zone][r.key]?.includes(m);
-                        return (
-                          <td key={m} className={cn("h-7 rounded-md", on ? r.color : "bg-cream")}>
-                            <span className="sr-only">{on ? `${monthName(m)}: ${r.label}` : ""}</span>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            {/* Telefonda etiketler şeridin üstünde, ay başlıkları numara; 12 ay her genişlikte sığar. */}
+            <div className="mt-4 space-y-2 text-xs">
+              <div className="grid grid-cols-12 gap-1 sm:ml-32" aria-hidden>
+                {MONTHS.map((m) => (
+                  <span
+                    key={m}
+                    title={monthName(m)}
+                    className={cn(
+                      "rounded-md py-1 text-center font-medium",
+                      m === current ? "bg-bark text-white" : "text-stone"
+                    )}
+                  >
+                    <span className="sm:hidden">{m}</span>
+                    <span className="hidden sm:inline">{tShort(String(m) as "1")}</span>
+                  </span>
+                ))}
+              </div>
+              {rows.map((r) => (
+                <div key={r.key} className="sm:flex sm:items-center">
+                  <p className="mb-1 font-medium text-bark sm:mb-0 sm:w-32 sm:shrink-0 sm:pr-2">{r.label}</p>
+                  <ul className="grid flex-1 grid-cols-12 gap-1" aria-label={r.label}>
+                    {MONTHS.map((m) => {
+                      const on = calendar[zone][r.key]?.includes(m);
+                      return (
+                        <li key={m} className={cn("h-6 rounded-md sm:h-7", on ? r.color : "bg-cream")}>
+                          {on && <span className="sr-only">{monthName(m)}</span>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             <p className="mt-3 rounded-xl bg-mint px-4 py-3 text-sm text-bark">

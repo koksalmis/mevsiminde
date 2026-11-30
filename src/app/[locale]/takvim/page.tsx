@@ -19,8 +19,8 @@ const MONTHS: Month[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 function CalendarRows({ foods, current, monthName }: { foods: Food[]; current: Month; monthName: (m: Month) => string }) {
   return foods.map((food) => (
     <tr key={food.id} className="group">
-      <th scope="row" className="sticky left-0 z-10 bg-white py-1.5 pr-3 text-left font-medium group-hover:bg-mint print:static">
-        <Link href={`/mevsim/${food.slug}`} className="flex items-center gap-2 whitespace-nowrap text-sm text-bark hover:text-forest">
+      <th scope="row" className="sticky left-0 z-10 bg-white py-1 pr-2 text-left font-medium group-hover:bg-mint sm:py-1.5 sm:pr-3 print:static">
+        <Link href={`/mevsim/${food.slug}`} className="flex items-center gap-1.5 text-xs leading-tight text-bark hover:text-forest sm:gap-2 sm:whitespace-nowrap sm:text-sm">
           <span aria-hidden>{foodSymbol(food.id)}</span>
           {food.name}
         </Link>
@@ -31,16 +31,14 @@ function CalendarRows({ foods, current, monthName }: { foods: Food[]; current: M
           <td
             key={m}
             className={cn(
-              "px-0.5 py-1.5",
-              m === current && "border-x-2 border-forest/40 bg-mint px-1 print:border-0 print:bg-transparent"
+              "px-px py-1 sm:px-0.5 sm:py-1.5",
+              m === current && "bg-mint/60 print:bg-transparent"
             )}
           >
             <span
               className={cn(
-                "block h-6 rounded-md",
-                inSeason ? "bg-forest print:border print:border-forest" : "bg-sand/50",
-                m === current && inSeason && "h-7 shadow-md ring-2 ring-forest ring-offset-1 ring-offset-mint print:shadow-none print:ring-0",
-                m === current && !inSeason && "bg-white"
+                "block h-5 rounded sm:h-6 sm:rounded-md",
+                inSeason ? "bg-forest print:border print:border-forest" : "bg-sand/50"
               )}
               title={`${food.name} · ${monthName(m)}: ${inSeason ? "mevsiminde" : "mevsimi değil"}`}
             >
@@ -66,7 +64,7 @@ export default async function HarvestCalendarPage() {
 
   const head = (label: string) => (
     <tr>
-      <th scope="col" className="sticky left-0 z-10 bg-white pb-2 pt-6 pr-3 text-left font-serif text-xl font-normal text-bark print:static">
+      <th scope="col" className="sticky left-0 z-10 bg-white pb-2 pt-6 pr-2 text-left font-serif text-lg font-normal text-bark sm:pr-3 sm:text-xl print:static">
         {label}
       </th>
       {MONTHS.map((m) => (
@@ -75,21 +73,19 @@ export default async function HarvestCalendarPage() {
           scope="col"
           aria-current={m === current ? "date" : undefined}
           className={cn(
-            "px-0.5 pb-2 pt-6 text-center align-bottom text-xs font-medium",
-            m === current ? "border-x-2 border-forest/40 bg-mint print:border-0 print:bg-transparent" : "text-stone"
+            "px-px pb-2 pt-6 text-center align-bottom text-[10px] font-medium sm:px-0.5 sm:text-xs",
+            m === current ? "bg-mint/60 print:bg-transparent" : "text-stone"
           )}
         >
-          {m === current && (
-            <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-forest print:hidden">Bu ay</span>
-          )}
           <abbr
             title={monthName(m)}
             className={cn(
               "no-underline",
-              m === current && "inline-block rounded-full bg-forest px-2 py-0.5 font-semibold text-white print:bg-transparent print:text-forest"
+              m === current && "inline-block rounded-full bg-forest px-0.5 py-0.5 font-semibold text-white sm:px-2 print:bg-transparent print:text-forest"
             )}
           >
-            {tShort(String(m) as "1")}
+            <span className="sm:hidden">{m}</span>
+            <span className="hidden sm:inline">{tShort(String(m) as "1")}</span>
           </abbr>
         </th>
       ))}
@@ -109,9 +105,13 @@ export default async function HarvestCalendarPage() {
         <PrintButton />
       </div>
 
-      <div className="mt-8 overflow-x-auto rounded-3xl border border-sand bg-white p-4 md:p-6 print:overflow-visible print:border-0 print:p-0">
-        <table className="w-full min-w-[640px] border-collapse">
+      <div className="mt-8 overflow-x-auto rounded-3xl border border-sand bg-white p-3 sm:p-4 md:p-6 print:overflow-visible print:border-0 print:p-0">
+        <table className="w-full table-fixed border-collapse sm:min-w-[640px]">
           <caption className="sr-only">Meyve ve sebzelerin aylara göre mevsim takvimi</caption>
+          <colgroup>
+            <col className="w-28 sm:w-44" />
+            {MONTHS.map((m) => <col key={m} />)}
+          </colgroup>
           <thead className="sr-only">
             <tr>
               <th scope="col">Ürün</th>
@@ -130,7 +130,7 @@ export default async function HarvestCalendarPage() {
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone">
         <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded bg-forest" aria-hidden />Mevsiminde</span>
         <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded bg-sand/50" aria-hidden />Mevsimi değil</span>
-        <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded border-x-2 border-forest/40 bg-mint" aria-hidden />İçinde bulunduğumuz ay</span>
+        <span className="inline-flex items-center gap-2"><span className="h-3 w-5 rounded bg-mint" aria-hidden />İçinde bulunduğumuz ay</span>
       </div>
       <p className="mt-6 max-w-2xl text-xs leading-relaxed text-stone">
         Takvim Türkiye geneli için bir rehberdir; hasat zamanı bölgeye, hava koşullarına ve yetiştirme yöntemine göre birkaç hafta kayabilir.
