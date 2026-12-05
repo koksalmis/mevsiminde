@@ -9,6 +9,9 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import RegionalCalendar from "@/components/growing/RegionalCalendar";
 import type { GrowingPlace } from "@/types";
 import FoodImage from "@/components/ui/FoodImage";
+import GrowthIllustration from "@/components/growing/GrowthIllustration";
+import { plantVisuals } from "@/data/growing/visuals";
+import { stagePhase } from "@/lib/growth-phase";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -71,6 +74,7 @@ export default async function GrowingPage({ params }: PageProps) {
   const data = load(slug);
   if (!data) notFound();
   const { food, guide } = data;
+  const visual = plantVisuals[food.id];
 
   const facts = [
     { icon: Layers, label: "Zorluk", value: guide.difficulty },
@@ -150,12 +154,21 @@ export default async function GrowingPage({ params }: PageProps) {
                     <span className="absolute -left-[2.15rem] flex h-7 w-7 items-center justify-center rounded-full bg-forest text-xs font-bold text-white">
                       {i + 1}
                     </span>
-                    <div className="rounded-3xl bg-white p-5 shadow-sm md:p-6">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                        <h3 className="font-serif text-xl text-bark">{stage.title}</h3>
-                        <span className="text-xs font-medium text-forest">{stage.duration}</span>
+                    <div className="overflow-hidden rounded-3xl bg-white shadow-sm sm:flex">
+                      {visual && (
+                        <GrowthIllustration
+                          visual={visual}
+                          phase={stagePhase(stage.title, i, guide.stages.length, visual.type)}
+                          className="aspect-[3/2] w-full sm:aspect-auto sm:w-56 sm:shrink-0 md:w-64"
+                        />
+                      )}
+                      <div className="p-5 md:p-6">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <h3 className="font-serif text-xl text-bark">{stage.title}</h3>
+                          <span className="text-xs font-medium text-forest">{stage.duration}</span>
+                        </div>
+                        <p className="mt-2 text-sm leading-relaxed text-stone">{stage.description}</p>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-stone">{stage.description}</p>
                     </div>
                   </li>
                 ))}

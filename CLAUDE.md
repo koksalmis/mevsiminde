@@ -38,6 +38,7 @@ There is no test suite. Verify changes with `npm run lint`, `npx tsc --noEmit`, 
 - Sow/plant/harvest months are given per **climate zone**, not per geographic region: `sicak`, `guneydogu`, `iliman`, `karasal`, `sert` (`src/data/climate/zones.ts`, keyed mainly on last-frost date). All 81 provinces map to a zone in `src/data/climate/provinces.ts`. Frost-sensitive crops shift later in cold zones, cool-season crops become winter crops on warm coasts — don't model zones as a fixed month offset. A zone where the crop can't be grown outdoors is `{ harvest: [], note }`; the UI shows the note instead of a calendar.
 - Market months (`FoodBase.months`) stay national; only growing calendars are regional.
 - `components/growing/RegionalCalendar` (client) lets the user pick a province or use browser geolocation → `nearestProvince()` over bundled province centroids (location never leaves the device). The choice is stored in `localStorage` key `mevsiminde-region-v1` via `useRegion()` (same `useSyncExternalStore` pattern as the shopping list, with in-memory fallback).
+- Stage illustrations are inline SVG drawn in code (`components/growing/GrowthIllustration`), no image files. Each food needs an entry in `src/data/growing/visuals.ts` (plant type, produce shape, colors); `lib/growth-phase.ts#stagePhase` picks the scene (seed, sprout, flower, harvest…) from the Turkish stage title, so check the mapping when adding or renaming stages.
 - Guide content is drafted, not expert-verified; treat zone calendars as editable data.
 
 ### Routing & i18n
