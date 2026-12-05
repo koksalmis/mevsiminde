@@ -32,7 +32,7 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 | 2 | Pazarda seçim | ✅ Var: ürün detayında seçim/saklama ipuçları, pazarcı ipucu | — |
 | 3 | Vitamin ve mineraller | 🟡 Kısmen var | `NutritionalValues` içinde yalnızca kalori, makrolar ve C vitamini var. A, K, B grubu, folat, potasyum, demir, kalsiyum, magnezyum vb. eklenmeli ve faydalar bunlara bağlanmalı |
 | 4 | Tohumdan ürüne | 🟡 Kısmen var | `/mevsim/[slug]/yetistirme` sayfasında aşamalar (`stages`) metin olarak var, **aşama görselleri yok** |
-| 5 | Evde yetiştirme sayfası | 🟡 Veri var, sayfa yok | Her rehberde `difficulty`, `balcony.suitable`, `garden.suitable` var. Ama tüm ürünleri zorluk ve balkon/bahçe uygunluğuna göre listeleyip filtreleyen ayrı bir sayfa yok |
+| 5 | Evde yetiştirme sayfası | ✅ Var: `/evde-yetistir` (yer, zorluk, kategori ve ile göre "bu ay ekilebilir" filtresi) | — |
 | 6 | Yemek önerileri | 🟡 Kısmen var | `src/data/dishes/tr.ts` ve "Ne pişirsem?" var. Tarif detayı (malzeme, adımlar) ve "sağlıklı" vurgusu genişletilebilir |
 
 ## Neyi çözüyor
@@ -71,8 +71,7 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 
 Açık işler (altı hedefe göre):
 - **Hedef 3:** Besin verisini vitamin ve minerallerle genişletmek, detay sayfasında göstermek.
-- **Hedef 4:** Her ürün için yetişme aşaması görselleri (tohum → fide → çiçek → ürün). Ayrıca genel ürün görselleri: şu an emoji yer tutucu kullanılıyor, `public/images/` boş.
-- **Hedef 5:** "Evde yetiştir" sayfası: zorluk, balkon/saksı/bahçe uygunluğu ve hasada kalan süreye göre filtrelenebilir liste.
+- **Hedef 4:** Her ürün için yetişme aşaması görselleri (tohum → fide → çiçek → ürün). Ürün fotoğrafları tamam (68 ürün, Wikimedia Commons).
 - **Hedef 6:** Yemekleri tarif detayı ve sağlık notlarıyla zenginleştirmek.
 - Yetiştirme takvimlerinin doğrulanması, daha fazla blog yazısı.
 
