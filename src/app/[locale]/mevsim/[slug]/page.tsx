@@ -76,7 +76,7 @@ export default async function FoodDetailPage({ params }: PageProps) {
           <FoodHero food={food} />
 
           <div className="mt-12 space-y-12 lg:mt-16 lg:space-y-16">
-            <NutritionTable values={food.nutritionalValues} />
+            <NutritionTable food={food} />
             <HealthBenefits benefits={food.healthBenefits} />
 
             {/* Seçim ve saklama */}

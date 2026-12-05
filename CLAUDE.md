@@ -25,7 +25,8 @@ There is no test suite. Verify changes with `npm run lint`, `npx tsc --noEmit`, 
 ## Architecture
 
 ### Content data = base + locale, joined by `id`
-- `src/data/foods/base.ts` — language-independent `FoodBase[]` (id, category, seasons, months 1–12, image, nutritionalValues).
+- `src/data/foods/base.ts` — language-independent `FoodBase[]` (id, category, seasons, months 1–12, `usdaFdcId`, nutritionalValues).
+- Nutrition values are per 100 g raw from USDA FoodData Central SR Legacy (`usdaFdcId` = the record used; Turkish varieties picked where it matters, e.g. melon = casaba, bal kabağı = butternut). Micronutrients are optional — never invent values for foods USDA lacks (medlar, cornelian cherry). `lib/nutrients.ts` holds NRVs (Türk Gıda Kodeksi = EU 1169/2011 Annex XIII) and the claim thresholds: ≥15% NRV = "kaynağı", ≥30% = "yüksek". Health-benefit copy in `tr.ts` must not say "zengin"/"kaynağı" below those thresholds.
 - `src/data/foods/tr.ts` — `Record<id, FoodLocale>` with Turkish `slug`, name, description, benefits, tips.
 - `src/lib/foods.ts` merges them; **a base entry with no Turkish entry is silently dropped**. Detail URLs use the Turkish `slug` (`/tr/mevsim/cilek`), while the shopping list, dishes and emoji map key on the English `id`.
 - When adding a food, also update `src/lib/food-symbols.ts` (emoji fallback) and optionally `src/data/dishes/tr.ts` (`foods: string[]` holds food **ids**).

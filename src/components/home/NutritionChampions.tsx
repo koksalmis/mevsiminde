@@ -1,9 +1,9 @@
 import { Link } from "@/i18n/navigation";
-import type { Food, NutritionalValues } from "@/types";
+import type { Food } from "@/types";
 import FoodImage from "@/components/ui/FoodImage";
 
 interface Champion {
-  key: keyof NutritionalValues;
+  key: "vitaminC" | "fiber" | "protein" | "calories";
   label: string;
   unit: string;
   pick: "max" | "min";
