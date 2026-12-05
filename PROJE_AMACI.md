@@ -30,7 +30,7 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 |---|-------|-------|-------|
 | 1 | Mevsim / ay | ✅ Var: mevsim gezgini, `/takvim`, ana sayfa | — |
 | 2 | Pazarda seçim | ✅ Var: ürün detayında seçim/saklama ipuçları, pazarcı ipucu | — |
-| 3 | Vitamin ve mineraller | 🟡 Kısmen var | `NutritionalValues` içinde yalnızca kalori, makrolar ve C vitamini var. A, K, B grubu, folat, potasyum, demir, kalsiyum, magnezyum vb. eklenmeli ve faydalar bunlara bağlanmalı |
+| 3 | Vitamin ve mineraller | ✅ Var: 66 ürün için USDA FoodData Central'dan 10 vitamin/mineral, Türk Gıda Kodeksi NRV'sine göre % ve "kaynağı/yüksek" etiketleri | Muşmula ve kızılcık için USDA'da veri yok (TürKomp'tan eklenebilir) |
 | 4 | Tohumdan ürüne | 🟡 Kısmen var | `/mevsim/[slug]/yetistirme` sayfasında aşamalar (`stages`) metin olarak var, **aşama görselleri yok** |
 | 5 | Evde yetiştirme sayfası | ✅ Var: `/evde-yetistir` (yer, zorluk, kategori ve ile göre "bu ay ekilebilir" filtresi) | — |
 | 6 | Yemek önerileri | 🟡 Kısmen var | `src/data/dishes/tr.ts` ve "Ne pişirsem?" var. Tarif detayı (malzeme, adımlar) ve "sağlıklı" vurgusu genişletilebilir |
@@ -70,7 +70,6 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 Şu ana kadar: mevsim gezgini, ürün detayları, alışveriş listesi + paylaşma, "Ne pişirsem?", hasat takvimi (`/takvim`), blog, 68 ürün ve bölgeye göre yetiştirme rehberleri.
 
 Açık işler (altı hedefe göre):
-- **Hedef 3:** Besin verisini vitamin ve minerallerle genişletmek, detay sayfasında göstermek.
 - **Hedef 4:** Her ürün için yetişme aşaması görselleri (tohum → fide → çiçek → ürün). Ürün fotoğrafları tamam (68 ürün, Wikimedia Commons).
 - **Hedef 6:** Yemekleri tarif detayı ve sağlık notlarıyla zenginleştirmek.
 - Yetiştirme takvimlerinin doğrulanması, daha fazla blog yazısı.

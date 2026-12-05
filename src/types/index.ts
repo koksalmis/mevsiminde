@@ -3,12 +3,35 @@ export type Category = "fruit" | "vegetable";
 export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 export type Locale = "tr";
 
+/** 100 g çiğ ürün başına değerler. Vitamin ve mineraller USDA'da yoksa boş bırakılır. */
 export interface NutritionalValues {
   calories: number;
+  /** g */
   protein: number;
+  /** g */
   carbs: number;
+  /** g */
   fiber: number;
+  /** mg */
   vitaminC: number;
+  /** µg RAE */
+  vitaminA?: number;
+  /** µg */
+  vitaminK?: number;
+  /** mg alfa-tokoferol */
+  vitaminE?: number;
+  /** mg */
+  vitaminB6?: number;
+  /** µg DFE */
+  folate?: number;
+  /** mg */
+  potassium?: number;
+  /** mg */
+  magnesium?: number;
+  /** mg */
+  calcium?: number;
+  /** mg */
+  iron?: number;
 }
 
 /** Bir ürün görselinin kaynağı ve lisansı (Wikimedia Commons vb.). */
@@ -24,6 +47,8 @@ export interface FoodBase {
   category: Category;
   seasons: Season[];
   months: Month[];
+  /** Besin değerlerinin kaynağı: USDA FoodData Central (SR Legacy) kaydı. */
+  usdaFdcId?: number;
   nutritionalValues: NutritionalValues;
 }
 
