@@ -3,13 +3,16 @@
 // Kaynak/lisans bilgisi public/images/foods/credits.json içinden okunur.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, extname, basename } from "node:path";
+import { createHash } from "node:crypto";
 
 const dir = join(process.cwd(), "public/images/foods");
 const exts = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const files = existsSync(dir) ? readdirSync(dir).filter((f) => exts.has(extname(f).toLowerCase())).sort() : [];
 
 const images = {};
-for (const f of files) images[basename(f, extname(f))] = `/images/foods/${f}`;
+// ?v=<içerik özeti>: fotoğraf değişince adres de değişir, eski önbellek kullanılmaz.
+const version = (f) => createHash("sha1").update(readFileSync(join(dir, f))).digest("hex").slice(0, 8);
+for (const f of files) images[basename(f, extname(f))] = `/images/foods/${f}?v=${version(f)}`;
 
 const creditsPath = join(dir, "credits.json");
 const allCredits = existsSync(creditsPath) ? JSON.parse(readFileSync(creditsPath, "utf8")) : {};

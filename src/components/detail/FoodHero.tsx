@@ -22,7 +22,7 @@ export default function FoodHero({ food }: FoodHeroProps) {
   return (
     <div className="flex flex-col lg:flex-row lg:gap-12">
       <figure className="w-full lg:w-1/2">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mint lg:aspect-square">
+        <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] bg-mint">
           <FoodImage
             id={food.id}
             name={food.name}
@@ -55,11 +55,11 @@ export default function FoodHero({ food }: FoodHeroProps) {
             <SeasonBadge key={s} season={s} size="md" />
           ))}
         </div>
-        <h1 className="mt-3 text-[clamp(2rem,4vw,3rem)] font-bold text-bark">
+        <h1 className="mt-3 font-serif text-[clamp(2.5rem,6vw,3.75rem)] font-medium leading-none text-bark">
           {food.name}
         </h1>
-        <p className="mt-2 text-sm text-stone">{monthRange}</p>
-        <p className="mt-4 leading-relaxed text-stone">{food.description}</p>
+        <p className="mt-3 text-sm text-stone">{monthRange}</p>
+        <p className="mt-4 text-[17px] leading-relaxed text-stone">{food.description}</p>
         <div className="mt-6"><AddToList id={food.id} name={food.name} /></div>
         <SeasonReminder
           name={food.name}

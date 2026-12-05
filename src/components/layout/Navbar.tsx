@@ -39,7 +39,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 lg:h-16 lg:px-8">
           <Link href="/" className="flex items-center gap-1.5">
             <Leaf size={22} className="text-forest" />
-            <span className="text-lg font-bold text-forest">mevsimin.de</span>
+            <span className="font-serif text-xl font-bold text-forest">mevsimin.de</span>
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex">

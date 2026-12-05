@@ -15,7 +15,7 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn(align === "center" ? "text-center" : "text-left", className)}>
-      <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight text-bark">
+      <h2 className="font-serif text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-tight text-bark">
         {title}
       </h2>
       {subtitle && (

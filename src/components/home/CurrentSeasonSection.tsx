@@ -19,7 +19,7 @@ export default function CurrentSeasonSection({ foods, currentMonth }: CurrentSea
   const monthName = tMonths(String(currentMonth) as "1");
 
   return (
-    <section className="py-12 md:py-16 lg:py-24">
+    <section className="border-y border-sand bg-white/60 py-12 md:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="flex items-end justify-between">
           <SectionHeading title={t("title", { month: monthName })} align="left" />
@@ -32,17 +32,9 @@ export default function CurrentSeasonSection({ foods, currentMonth }: CurrentSea
           </Link>
         </div>
 
-        {/* Mobile: horizontal scroll */}
-        <div className="mt-8 flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory lg:hidden">
-          {foods.map((food) => (
-            <FoodCard key={food.id} food={food} variant="compact" />
-          ))}
-        </div>
-
-        {/* Desktop: grid */}
-        <div className="mt-8 hidden grid-cols-4 gap-6 lg:grid">
+        <div className="mt-6 grid grid-cols-2 gap-4 md:mt-8 md:grid-cols-4 md:gap-6">
           {foods.slice(0, 8).map((food) => (
-            <FoodCard key={food.id} food={food} variant="full" />
+            <FoodCard key={food.id} food={food} />
           ))}
         </div>
 
