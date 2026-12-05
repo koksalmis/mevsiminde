@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="max-w-xs">
             <div className="mb-3 flex items-center justify-center gap-1.5 lg:justify-start">
               <Leaf size={20} className="text-forest" />
-              <span className="text-lg font-bold text-forest">mevsimin.de</span>
+              <span className="font-serif text-xl font-bold text-forest">mevsimin.de</span>
             </div>
             <p className="text-sm leading-relaxed text-stone">
               {t("footer.description")}

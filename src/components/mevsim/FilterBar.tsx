@@ -44,7 +44,7 @@ export default function FilterBar({
               aria-pressed={selectedMonth === m}
               onClick={() => onMonthChange(selectedMonth === m ? null : m)}
               className={cn(
-                "shrink-0 snap-start rounded-full px-3 py-1.5 text-sm font-medium transition-colors min-h-[40px]",
+                "shrink-0 snap-start rounded-full px-3 py-1.5 text-sm font-medium transition-colors min-h-11",
                 selectedMonth === m
                   ? "bg-forest text-white"
                   : "bg-white text-bark hover:bg-mint"
@@ -64,7 +64,7 @@ export default function FilterBar({
                 aria-pressed={selectedSeason === s}
                 onClick={() => onSeasonChange(selectedSeason === s ? null : s)}
                 className={cn(
-                  "rounded-full px-3 py-1 text-xs font-medium transition-colors min-h-[36px]",
+                  "rounded-full px-3 py-1 text-xs font-medium transition-colors min-h-11",
                   selectedSeason === s
                     ? seasonAccent[s]
                     : "bg-white text-stone hover:bg-mint"
@@ -84,7 +84,7 @@ export default function FilterBar({
                 aria-pressed={(c === "all" && !selectedCategory) || selectedCategory === c}
                 onClick={() => onCategoryChange(c === "all" ? null : (c as Category))}
                 className={cn(
-                  "rounded-full px-3 py-1 text-xs font-medium transition-colors min-h-[36px]",
+                  "rounded-full px-3 py-1 text-xs font-medium transition-colors min-h-11",
                   (c === "all" && !selectedCategory) || selectedCategory === c
                     ? "bg-forest text-white"
                     : "bg-white text-stone hover:bg-mint"

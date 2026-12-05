@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAllFoods } from "@/lib/foods";
 import { getCurrentMonth, cn } from "@/lib/utils";
-import { foodSymbol } from "@/lib/food-symbols";
+import FoodImage from "@/components/ui/FoodImage";
 import PrintButton from "@/components/calendar/PrintButton";
 import type { Food, Month } from "@/types";
 
@@ -21,7 +21,7 @@ function CalendarRows({ foods, current, monthName }: { foods: Food[]; current: M
     <tr key={food.id} className="group">
       <th scope="row" className="sticky left-0 z-10 bg-white py-1 pr-2 text-left font-medium group-hover:bg-mint sm:py-1.5 sm:pr-3 print:static">
         <Link href={`/mevsim/${food.slug}`} className="flex items-center gap-1.5 text-xs leading-tight text-bark hover:text-forest sm:gap-2 sm:whitespace-nowrap sm:text-sm">
-          <span aria-hidden>{foodSymbol(food.id)}</span>
+          <span className="relative hidden h-6 w-6 shrink-0 overflow-hidden rounded-full bg-mint sm:block print:hidden"><FoodImage id={food.id} name="" sizes="24px" emojiClassName="text-sm" /></span>
           {food.name}
         </Link>
       </th>

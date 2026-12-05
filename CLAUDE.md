@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 (+ typography) · next-intl 4 · Framer Motion · lucide-react. Node 22 (`.nvmrc`). No database, API, or `.env` — all content lives in TypeScript files.
 
+Product goals, target users, principles and non-goals: @PROJE_AMACI.md
+
 ## Commands
 
 ```bash
@@ -26,8 +28,9 @@ There is no test suite. Verify changes with `npm run lint`, `npx tsc --noEmit`, 
 - `src/data/foods/base.ts` — language-independent `FoodBase[]` (id, category, seasons, months 1–12, image, nutritionalValues).
 - `src/data/foods/tr.ts` — `Record<id, FoodLocale>` with Turkish `slug`, name, description, benefits, tips.
 - `src/lib/foods.ts` merges them; **a base entry with no Turkish entry is silently dropped**. Detail URLs use the Turkish `slug` (`/tr/mevsim/cilek`), while the shopping list, dishes and emoji map key on the English `id`.
-- When adding a food, also update `src/lib/food-symbols.ts` (emoji placeholder; `public/images/` files referenced in data do not exist yet) and optionally `src/data/dishes/tr.ts` (`foods: string[]` holds food **ids**).
-- Blog posts: `src/data/blog-posts/tr.ts`, queried via `src/lib/blog.ts`. `content` is Markdown rendered by a small regex converter in `src/app/[locale]/blog/[slug]/page.tsx` (only headings, `**bold**`, `- ` lists; heading ids feed the table of contents). New categories need translations in `messages/tr.json`.
+- When adding a food, also update `src/lib/food-symbols.ts` (emoji fallback) and optionally `src/data/dishes/tr.ts` (`foods: string[]` holds food **ids**).
+- Food photos: drop `public/images/foods/<id>.jpg` (square, 1200 px, Wikimedia Commons free licenses only) and add its credit to `public/images/foods/credits.json`. `scripts/gorsel-listesi.mjs` (runs on `predev`/`prebuild`, or `npm run gorseller`) regenerates `src/data/foods/images.generated.ts`; never edit that file by hand. Render with `components/ui/FoodImage` (fills a `relative` container, falls back to the emoji when no photo exists). The detail page shows the photo credit — required by CC BY/BY-SA.
+- Blog posts: `src/data/blog-posts/tr.ts`, queried via `src/lib/blog.ts`. Covers are a mosaic of food photos from `coverFoods` (1–3 food ids, `components/blog/BlogCover`). `content` is Markdown rendered by a small regex converter in `src/app/[locale]/blog/[slug]/page.tsx` (only headings, `**bold**`, `- ` lists; heading ids feed the table of contents). New categories need translations in `messages/tr.json`.
 
 ### Growing guides & climate zones
 - Every food has a growing guide (`GrowingGuide` type) at `/mevsim/[slug]/yetistirme`. Guides live in `src/data/growing/tr.ts` (original 15 foods) and `src/data/growing/tr-ek.ts` (later additions), merged in `src/lib/growing.ts`; a food without a guide gets no growing page or teaser (`components/detail/GrowingTeaser`).
@@ -50,4 +53,6 @@ There is no test suite. Verify changes with `npm run lint`, `npx tsc --noEmit`, 
 "Now" is always Turkey time: `getCurrentMonth()`/`getCurrentSeason()`/`getIstanbulDayIndex()` in `lib/utils.ts`, and `istanbulNow()`, `seasonStartMonths()`, `nextOccurrence()` in `lib/season.ts` (used for "new this month" / "last month" and the season reminder). Seasons map to months in `lib/constants.ts` (winter = 12, 1, 2); month lists may wrap around the year.
 
 ### Styling
-Tailwind 4 with theme tokens defined in `src/app/globals.css` under `@theme inline` (`forest`, `sage`, `mint`, `cream`, `sand`, `bark`, `stone`, and season colors `spring`/`summer`/`autumn`/`winter`). Use these tokens (e.g. `bg-forest`, `text-stone`) and `SEASON_COLORS`/`SEASON_ICONS` from `lib/constants.ts` instead of raw colors. Fonts: `font-sans` (Inter), Playfair Display via `--font-playfair`. Path alias `@/*` → `src/*`.
+Tailwind 4 with theme tokens defined in `src/app/globals.css` under `@theme inline` (`forest`, `sage`, `mint`, `cream`, `sand`, `bark`, `stone`, and season colors `spring`/`summer`/`autumn`/`winter`). Use these tokens (e.g. `bg-forest`, `text-stone`) and `SEASON_COLORS`/`SEASON_ICONS` from `lib/constants.ts` instead of raw colors. Fonts: `font-sans` (Inter), Playfair Display via `--font-playfair`.
+
+Design direction "A · Pazar Defteri": cream background, `font-serif` headings (`SectionHeading`), big photos, `rounded-3xl` cards (`rounded-[2rem]` for hero images), uppercase `tracking-[0.2em]` eyebrows in `text-forest`. Food cards are 4:5 photos with an overlaid round `AddToList variant="icon"`. Don't run `npm run build` while `npm run dev` is running — both write `.next` and corrupt it (fix: stop dev, `rm -rf .next`). Path alias `@/*` → `src/*`.

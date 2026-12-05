@@ -23,9 +23,9 @@ export default function NutritionTable({ values }: NutritionTableProps) {
       <p className="mt-1 text-xs text-stone">{t("per100g")}</p>
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
         {items.map(({ key, value, unit, max }) => (
-          <div key={key} className="rounded-xl bg-white p-4 shadow-sm">
+          <div key={key} className="rounded-2xl bg-white p-4 shadow-sm">
             <p className="text-xs font-medium text-stone">{t(key)}</p>
-            <p className="mt-1 text-xl font-bold text-bark">
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-forest">
               {value}
               <span className="ml-0.5 text-xs font-normal text-stone">{unit}</span>
             </p>

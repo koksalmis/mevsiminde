@@ -44,7 +44,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           className="fixed inset-0 z-50 bg-forest"
         >
           <div className="flex h-14 items-center justify-between px-4">
-            <span className="text-lg font-bold text-white">mevsimin.de</span>
+            <span className="font-serif text-xl font-bold text-white">mevsimin.de</span>
             <button
               onClick={onClose}
               className="flex h-11 w-11 items-center justify-center text-white"

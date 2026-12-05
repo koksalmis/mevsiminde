@@ -11,6 +11,7 @@ import AvailabilityCalendar from "@/components/detail/AvailabilityCalendar";
 import RelatedFoods from "@/components/detail/RelatedFoods";
 import DishIdeas from "@/components/detail/DishIdeas";
 import GrowingTeaser from "@/components/detail/GrowingTeaser";
+import { foodImage } from "@/lib/food-images";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -51,7 +52,7 @@ export default async function FoodDetailPage({ params }: PageProps) {
     name: food.name,
     description: food.description,
     category: food.category === "fruit" ? "Meyve" : "Sebze",
-    image: food.image,
+    ...(foodImage(food.id) && { image: `https://mevsimin.de${foodImage(food.id)?.split("?")[0]}` }),
   };
 
   return (
@@ -78,15 +79,15 @@ export default async function FoodDetailPage({ params }: PageProps) {
             <NutritionTable values={food.nutritionalValues} />
             <HealthBenefits benefits={food.healthBenefits} />
 
-            {/* Pick & Store */}
-            <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-              <div className="flex-1 rounded-2xl bg-white p-6 shadow-sm">
-                <h3 className="font-semibold text-bark">{t("pickingTips")}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone">{food.pickingTips}</p>
+            {/* Seçim ve saklama */}
+            <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:gap-6">
+              <div className="rounded-3xl border-l-4 border-forest bg-white p-6 shadow-sm md:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-forest">{t("pickingTips")}</p>
+                <p className="mt-3 font-serif text-xl leading-snug text-bark md:text-2xl">{food.pickingTips}</p>
               </div>
-              <div className="flex-1 rounded-2xl bg-white p-6 shadow-sm">
-                <h3 className="font-semibold text-bark">{t("storageTips")}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone">{food.storageTips}</p>
+              <div className="rounded-3xl bg-mint p-6 md:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-forest">{t("storageTips")}</p>
+                <p className="mt-3 leading-relaxed text-bark">{food.storageTips}</p>
               </div>
             </div>
 
