@@ -7,6 +7,7 @@ import { getAllBlogPosts, getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/b
 import TableOfContents from "@/components/blog/TableOfContents";
 import BlogCard from "@/components/ui/BlogCard";
 import SectionHeading from "@/components/ui/SectionHeading";
+import BlogCover from "@/components/blog/BlogCover";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const t = await getTranslations("blog");
+  const tCat = await getTranslations("blog.categories");
   const related = getRelatedBlogPosts(post);
   const tocItems = extractTocItems(post.content);
   const htmlContent = renderMarkdown(post.content);
@@ -112,11 +114,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           </nav>
 
           {/* Header */}
-          <header className="mb-8">
-            <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-bark">
+          <header className="mb-8 md:mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-forest">{tCat(post.category as "all")}</p>
+            <h1 className="mt-3 max-w-4xl font-serif text-[clamp(2.2rem,5vw,3.5rem)] font-medium leading-[1.08] text-bark">
               {post.title}
             </h1>
-            <div className="mt-4 flex items-center gap-4 text-sm text-stone">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-stone">
               <span>{post.author}</span>
               <span>{new Date(post.publishedAt).toLocaleDateString("tr-TR")}</span>
               <span className="flex items-center gap-1">
@@ -126,6 +129,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </header>
 
+          <div className="relative mb-10 aspect-[16/10] overflow-hidden rounded-[2rem] md:aspect-[21/9]">
+            <BlogCover foods={post.coverFoods} sizes="(min-width: 1024px) 760px, 66vw" priority />
+          </div>
+
           {/* Mobile ToC */}
           <div className="mb-8 lg:hidden">
             <TableOfContents items={tocItems} />
@@ -134,7 +141,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Content + Desktop ToC */}
           <div className="flex gap-12">
             <div
-              className="prose prose-stone max-w-none flex-1 prose-headings:font-semibold prose-headings:text-bark prose-a:text-forest lg:max-w-[720px]"
+              className="prose prose-stone max-w-none flex-1 prose-h1:hidden prose-headings:font-serif prose-headings:font-medium prose-headings:text-bark prose-lg prose-a:text-forest lg:max-w-[720px]"
               dangerouslySetInnerHTML={{ __html: htmlContent }}
             />
             <div className="hidden w-64 shrink-0 lg:block">

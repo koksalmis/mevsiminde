@@ -39,9 +39,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function PlaceCard({ title, place }: { title: string; place: GrowingPlace }) {
   return (
-    <div className="flex-1 rounded-2xl bg-white p-6 shadow-sm">
+    <div className="flex-1 rounded-3xl bg-white p-6 shadow-sm md:p-8">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-semibold text-bark">{title}</h3>
+        <h3 className="font-serif text-2xl text-bark">{title}</h3>
         <span
           className={
             place.suitable
@@ -105,23 +105,23 @@ export default async function GrowingPage({ params }: PageProps) {
             <span className="font-medium text-bark">Yetiştirme</span>
           </nav>
 
-          <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-            <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-2xl bg-mint md:w-40">
-              <FoodImage id={food.id} name={food.name} sizes="(min-width: 768px) 160px, 80px" emojiClassName="text-5xl md:text-7xl" priority />
+          <header className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-12">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-mint md:aspect-square">
+              <FoodImage id={food.id} name={food.name} sizes="(min-width: 768px) 440px, 100vw" emojiClassName="text-8xl" priority />
             </div>
             <div>
-              <p className="text-sm font-medium text-forest">Yetiştirme rehberi · {guide.lifespan}</p>
-              <h1 className="mt-1 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-bark">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-forest">Yetiştirme rehberi · {guide.lifespan}</p>
+              <h1 className="mt-3 font-serif text-[clamp(2.2rem,5vw,3.5rem)] font-medium leading-[1.08] text-bark">
                 {food.name} nasıl yetiştirilir?
               </h1>
-              <p className="mt-3 max-w-3xl leading-relaxed text-stone">{guide.intro}</p>
+              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-stone">{guide.intro}</p>
             </div>
           </header>
 
           <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex gap-3 rounded-2xl bg-white p-4 shadow-sm">
-                <Icon size={20} className="mt-0.5 shrink-0 text-forest" aria-hidden />
+              <div key={label} className="flex gap-3 rounded-3xl bg-white p-4 shadow-sm md:p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint text-forest"><Icon size={18} aria-hidden /></span>
                 <div>
                   <dt className="text-xs font-medium uppercase tracking-wide text-stone">{label}</dt>
                   <dd className="mt-0.5 text-sm font-medium text-bark">{value}</dd>
@@ -150,9 +150,9 @@ export default async function GrowingPage({ params }: PageProps) {
                     <span className="absolute -left-[2.15rem] flex h-7 w-7 items-center justify-center rounded-full bg-forest text-xs font-bold text-white">
                       {i + 1}
                     </span>
-                    <div className="rounded-2xl bg-white p-5 shadow-sm">
+                    <div className="rounded-3xl bg-white p-5 shadow-sm md:p-6">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                        <h3 className="font-semibold text-bark">{stage.title}</h3>
+                        <h3 className="font-serif text-xl text-bark">{stage.title}</h3>
                         <span className="text-xs font-medium text-forest">{stage.duration}</span>
                       </div>
                       <p className="mt-2 text-sm leading-relaxed text-stone">{stage.description}</p>
@@ -174,15 +174,15 @@ export default async function GrowingPage({ params }: PageProps) {
               <SectionHeading title="Sık karşılaşılan sorunlar" align="left" />
               <ul className="mt-6 grid gap-4 md:grid-cols-2">
                 {guide.problems.map((p) => (
-                  <li key={p.name} className="rounded-2xl bg-white p-5 shadow-sm">
-                    <h3 className="font-semibold text-bark">{p.name}</h3>
+                  <li key={p.name} className="rounded-3xl bg-white p-5 shadow-sm md:p-6">
+                    <h3 className="font-serif text-lg text-bark">{p.name}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-stone">{p.solution}</p>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <p className="rounded-2xl border border-sand p-5 text-sm leading-relaxed text-stone">
+            <p className="rounded-3xl border border-sand p-5 text-sm leading-relaxed text-stone">
               Takvimler genel bir rehberdir. Rakım, denize uzaklık, bahçenin konumu ve o yılın havası ekim zamanını birkaç hafta
               değiştirebilir. En güvenilir ölçü, bölgendeki son don tarihi ve yerel üreticilerin deneyimidir.
             </p>

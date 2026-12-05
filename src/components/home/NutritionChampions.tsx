@@ -25,7 +25,7 @@ export default function NutritionChampions({ foods, monthName }: { foods: Food[]
   return (
     <section className="pb-12 md:pb-16 lg:pb-24" aria-labelledby="champions-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
-        <h2 id="champions-title" className="text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight text-bark">
+        <h2 id="champions-title" className="font-serif text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-tight text-bark">
           {monthName} ayının besin şampiyonları
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-stone md:text-base">

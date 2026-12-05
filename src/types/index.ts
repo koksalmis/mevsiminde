@@ -44,7 +44,8 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
-  coverImage: string;
+  /** Kapak mozaiği için 1–3 ürün id'si (ilk ürün büyük gösterilir). */
+  coverFoods: string[];
   author: string;
   publishedAt: string;
   readingTime: number;
