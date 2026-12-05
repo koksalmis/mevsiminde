@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
-import { foodSymbol } from "@/lib/food-symbols";
 import type { Food, NutritionalValues } from "@/types";
+import FoodImage from "@/components/ui/FoodImage";
 
 interface Champion {
   key: keyof NutritionalValues;
@@ -41,7 +41,9 @@ export default function NutritionChampions({ foods, monthName }: { foods: Food[]
                 <Link href={`/mevsim/${winner.slug}`} className="hover-lift flex h-full flex-col rounded-2xl bg-white p-4 shadow-sm md:p-5">
                   <span className="text-xs font-semibold uppercase tracking-[0.12em] text-forest">{c.label}</span>
                   <span className="mt-3 flex items-center gap-2">
-                    <span className="text-3xl" aria-hidden>{foodSymbol(winner.id)}</span>
+                    <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-mint">
+                      <FoodImage id={winner.id} name={winner.name} sizes="48px" emojiClassName="text-3xl" />
+                    </span>
                     <span className="text-lg font-semibold text-bark">{winner.name}</span>
                   </span>
                   <span className="mt-2 text-2xl font-bold tabular-nums text-bark">

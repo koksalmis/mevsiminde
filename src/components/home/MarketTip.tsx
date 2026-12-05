@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { foodSymbol } from "@/lib/food-symbols";
 import type { Food } from "@/types";
+import FoodImage from "@/components/ui/FoodImage";
 
 type TipFood = Pick<Food, "id" | "slug" | "name" | "pickingTips" | "storageTips">;
 
@@ -26,8 +26,8 @@ export default function MarketTip({ foods, startIndex }: MarketTipProps) {
     <section className="pb-12 md:pb-16 lg:pb-24" aria-labelledby="market-tip-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="grid items-center gap-6 rounded-[2rem] border border-sand bg-white p-6 shadow-[0_20px_70px_-35px_#2d5a3d55] md:grid-cols-[200px_1fr] md:gap-10 md:p-10">
-          <div className="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-mint text-7xl md:h-48 md:w-48 md:text-8xl" aria-hidden>
-            {foodSymbol(food.id)}
+          <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-full bg-mint md:h-48 md:w-48">
+            <FoodImage id={food.id} name={food.name} sizes="192px" emojiClassName="text-7xl md:text-8xl" />
           </div>
           <div aria-live="polite">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-forest">{t("eyebrow")}</p>

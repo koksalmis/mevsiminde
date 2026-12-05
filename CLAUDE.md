@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 (+ typography) · next-intl 4 · Framer Motion · lucide-react. Node 22 (`.nvmrc`). No database, API, or `.env` — all content lives in TypeScript files.
 
+Product goals, target users, principles and non-goals: @PROJE_AMACI.md
+
 ## Commands
 
 ```bash
@@ -26,7 +28,8 @@ There is no test suite. Verify changes with `npm run lint`, `npx tsc --noEmit`, 
 - `src/data/foods/base.ts` — language-independent `FoodBase[]` (id, category, seasons, months 1–12, image, nutritionalValues).
 - `src/data/foods/tr.ts` — `Record<id, FoodLocale>` with Turkish `slug`, name, description, benefits, tips.
 - `src/lib/foods.ts` merges them; **a base entry with no Turkish entry is silently dropped**. Detail URLs use the Turkish `slug` (`/tr/mevsim/cilek`), while the shopping list, dishes and emoji map key on the English `id`.
-- When adding a food, also update `src/lib/food-symbols.ts` (emoji placeholder; `public/images/` files referenced in data do not exist yet) and optionally `src/data/dishes/tr.ts` (`foods: string[]` holds food **ids**).
+- When adding a food, also update `src/lib/food-symbols.ts` (emoji fallback) and optionally `src/data/dishes/tr.ts` (`foods: string[]` holds food **ids**).
+- Food photos: drop `public/images/foods/<id>.jpg` (square, 1200 px, Wikimedia Commons free licenses only) and add its credit to `public/images/foods/credits.json`. `scripts/gorsel-listesi.mjs` (runs on `predev`/`prebuild`, or `npm run gorseller`) regenerates `src/data/foods/images.generated.ts`; never edit that file by hand. Render with `components/ui/FoodImage` (fills a `relative` container, falls back to the emoji when no photo exists). The detail page shows the photo credit — required by CC BY/BY-SA.
 - Blog posts: `src/data/blog-posts/tr.ts`, queried via `src/lib/blog.ts`. `content` is Markdown rendered by a small regex converter in `src/app/[locale]/blog/[slug]/page.tsx` (only headings, `**bold**`, `- ` lists; heading ids feed the table of contents). New categories need translations in `messages/tr.json`.
 
 ### Growing guides & climate zones

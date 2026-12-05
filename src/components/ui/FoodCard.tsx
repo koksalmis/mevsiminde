@@ -3,9 +3,9 @@ import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import type { Food } from "@/types";
 import AddToList from "@/components/planner/AddToList";
-import { foodSymbol } from "@/lib/food-symbols";
 import SeasonBadge from "./SeasonBadge";
 import { cn } from "@/lib/utils";
+import FoodImage from "@/components/ui/FoodImage";
 
 interface FoodCardProps {
   food: Food;
@@ -26,9 +26,7 @@ export default function FoodCard({ food, variant = "full", className }: FoodCard
         )}
       >
         <div className="relative h-24 w-24 overflow-hidden rounded-full bg-mint lg:h-28 lg:w-28">
-          <div className="flex h-full w-full items-center justify-center text-4xl">
-            {foodSymbol(food.id)}
-          </div>
+          <FoodImage id={food.id} name={food.name} sizes="112px" emojiClassName="text-4xl" />
         </div>
         <span className="text-center text-sm font-semibold text-bark">{food.name}</span>
         <span className="text-xs text-stone">
@@ -44,10 +42,13 @@ export default function FoodCard({ food, variant = "full", className }: FoodCard
       href={`/mevsim/${food.slug}`}
       className="flex flex-1 flex-col"
     >
-      <div className="relative aspect-square bg-mint">
-        <div className="flex h-full w-full items-center justify-center text-6xl">
-          {foodSymbol(food.id)}
-        </div>
+      <div className="relative aspect-square overflow-hidden bg-mint">
+        <FoodImage
+          id={food.id}
+          name={food.name}
+          sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
+          className="transition-transform duration-500 group-hover:scale-105"
+        />
         <div className="absolute left-2 top-2">
           <SeasonBadge season={food.seasons[0]} />
         </div>

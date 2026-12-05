@@ -11,12 +11,19 @@ export interface NutritionalValues {
   vitaminC: number;
 }
 
+/** Bir ürün görselinin kaynağı ve lisansı (Wikimedia Commons vb.). */
+export interface ImageCredit {
+  author: string;
+  license: string;
+  licenseUrl?: string;
+  source: string;
+}
+
 export interface FoodBase {
   id: string;
   category: Category;
   seasons: Season[];
   months: Month[];
-  image: string;
   nutritionalValues: NutritionalValues;
 }
 

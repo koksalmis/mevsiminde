@@ -2,8 +2,8 @@ import { ArrowRight, ShoppingBasket, Sprout } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getFoodsByMonth } from "@/lib/foods";
 import { getCurrentMonth } from "@/lib/utils";
-import { foodSymbol } from "@/lib/food-symbols";
 import { useTranslations } from "next-intl";
+import FoodImage from "@/components/ui/FoodImage";
 
 export default function HeroSection() {
   const month = getCurrentMonth();
@@ -24,7 +24,7 @@ export default function HeroSection() {
       </div>
       <div className="relative rounded-[2rem] border border-sand bg-white p-6 shadow-[0_20px_70px_-35px_#2d5a3d55] md:p-8">
         <div className="flex items-start justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.2em] text-stone">Doğanın bu ayki seçkisi</p><h2 className="mt-2 font-serif text-3xl">{t(String(month) as "1")} pazarı</h2></div><span className="rounded-full bg-mint p-3 text-forest"><Sprout size={24}/></span></div>
-        <div className="mt-6 grid grid-cols-3 gap-3">{foods.slice(0,6).map(food => <Link key={food.id} href={`/mevsim/${food.slug}`} className="rounded-2xl bg-cream p-3 text-center transition-colors hover:bg-mint"><span className="block py-3 text-4xl" aria-hidden>{foodSymbol(food.id)}</span><span className="text-xs font-medium text-bark">{food.name}</span></Link>)}</div>
+        <div className="mt-6 grid grid-cols-3 gap-3">{foods.slice(0,6).map(food => <Link key={food.id} href={`/mevsim/${food.slug}`} className="group rounded-2xl bg-cream p-2 text-center transition-colors hover:bg-mint"><span className="relative mb-2 block aspect-square overflow-hidden rounded-xl bg-mint"><FoodImage id={food.id} name={food.name} sizes="(min-width: 1024px) 140px, 30vw" emojiClassName="text-4xl" className="transition-transform duration-500 group-hover:scale-105" priority /></span><span className="text-xs font-medium text-bark">{food.name}</span></Link>)}</div>
         <div className="mt-6 space-y-3 border-t border-sand pt-5 text-sm">{!!arrivals.length && <p><span className="font-medium text-forest">Yeni başladı</span><span className="ml-2 text-stone">{arrivals.map(food => food.name).join(", ")}</span></p>}{!!departing.length && <p><span className="font-medium text-autumn">Takvimde son ayı</span><span className="ml-2 text-stone">{departing.map(food => food.name).join(", ")}</span></p>}<Link href={`/mevsim?ay=${month}`} className="flex min-h-11 items-center justify-between font-medium text-forest">Tezgâhın tamamını keşfet <ArrowRight size={16}/></Link></div>
       </div>
     </div>

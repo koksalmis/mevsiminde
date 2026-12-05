@@ -11,6 +11,7 @@ import AvailabilityCalendar from "@/components/detail/AvailabilityCalendar";
 import RelatedFoods from "@/components/detail/RelatedFoods";
 import DishIdeas from "@/components/detail/DishIdeas";
 import GrowingTeaser from "@/components/detail/GrowingTeaser";
+import { foodImage } from "@/lib/food-images";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -51,7 +52,7 @@ export default async function FoodDetailPage({ params }: PageProps) {
     name: food.name,
     description: food.description,
     category: food.category === "fruit" ? "Meyve" : "Sebze",
-    image: food.image,
+    ...(foodImage(food.id) && { image: `https://mevsimin.de${foodImage(food.id)}` }),
   };
 
   return (

@@ -6,7 +6,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["spring"],
     months: [4, 5, 6, 7],
-    image: "/images/foods/strawberry.jpg",
     nutritionalValues: { calories: 33, protein: 0.7, carbs: 7.7, fiber: 2, vitaminC: 58.8 },
   },
   {
@@ -14,7 +13,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [5, 6, 7],
-    image: "/images/foods/cherry.jpg",
     nutritionalValues: { calories: 50, protein: 1, carbs: 12.2, fiber: 1.6, vitaminC: 7 },
   },
   {
@@ -22,7 +20,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7, 8],
-    image: "/images/foods/watermelon.jpg",
     nutritionalValues: { calories: 30, protein: 0.6, carbs: 7.6, fiber: 0.4, vitaminC: 8.1 },
   },
   {
@@ -30,7 +27,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/tomato.jpg",
     nutritionalValues: { calories: 18, protein: 0.9, carbs: 3.9, fiber: 1.2, vitaminC: 13.7 },
   },
   {
@@ -38,7 +34,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/pepper.jpg",
     nutritionalValues: { calories: 20, protein: 0.9, carbs: 4.6, fiber: 1.7, vitaminC: 80.4 },
   },
   {
@@ -46,7 +41,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [9, 10, 11],
-    image: "/images/foods/pomegranate.jpg",
     nutritionalValues: { calories: 83, protein: 1.7, carbs: 18.7, fiber: 4, vitaminC: 10.2 },
   },
   {
@@ -54,7 +48,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [8, 9, 10, 11],
-    image: "/images/foods/apple.jpg",
     nutritionalValues: { calories: 52, protein: 0.3, carbs: 13.8, fiber: 2.4, vitaminC: 4.6 },
   },
   {
@@ -62,7 +55,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [8, 9, 10, 11],
-    image: "/images/foods/pear.jpg",
     nutritionalValues: { calories: 57, protein: 0.4, carbs: 15.2, fiber: 3.1, vitaminC: 4.3 },
   },
   {
@@ -70,7 +62,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/orange.jpg",
     nutritionalValues: { calories: 47, protein: 0.9, carbs: 11.8, fiber: 2.4, vitaminC: 53.2 },
   },
   {
@@ -78,7 +69,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["winter"],
     months: [11, 12, 1, 2],
-    image: "/images/foods/tangerine.jpg",
     nutritionalValues: { calories: 53, protein: 0.8, carbs: 13.3, fiber: 1.8, vitaminC: 26.7 },
   },
   {
@@ -86,7 +76,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["winter", "spring"],
     months: [10, 11, 12, 1, 2, 3, 4],
-    image: "/images/foods/spinach.jpg",
     nutritionalValues: { calories: 23, protein: 2.9, carbs: 3.6, fiber: 2.2, vitaminC: 28.1 },
   },
   {
@@ -94,7 +83,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/leek.jpg",
     nutritionalValues: { calories: 61, protein: 1.5, carbs: 14.2, fiber: 1.8, vitaminC: 12 },
   },
   {
@@ -102,7 +90,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring"],
     months: [3, 4, 5],
-    image: "/images/foods/artichoke.jpg",
     nutritionalValues: { calories: 47, protein: 3.3, carbs: 10.5, fiber: 5.4, vitaminC: 11.7 },
   },
   {
@@ -110,7 +97,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [5, 6, 7, 8, 9],
-    image: "/images/foods/zucchini.jpg",
     nutritionalValues: { calories: 17, protein: 1.2, carbs: 3.1, fiber: 1, vitaminC: 17.9 },
   },
   {
@@ -118,7 +104,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3],
-    image: "/images/foods/broccoli.jpg",
     nutritionalValues: { calories: 34, protein: 2.8, carbs: 6.6, fiber: 2.6, vitaminC: 89.2 },
   },
   {
@@ -126,7 +111,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7],
-    image: "/images/foods/apricot.jpg",
     nutritionalValues: { calories: 48, protein: 1.4, carbs: 11.1, fiber: 2.0, vitaminC: 10 },
   },
   {
@@ -134,7 +118,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/peach.jpg",
     nutritionalValues: { calories: 39, protein: 0.9, carbs: 9.5, fiber: 1.5, vitaminC: 6.6 },
   },
   {
@@ -142,7 +125,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["spring", "summer"],
     months: [4, 5, 6, 7, 8, 9],
-    image: "/images/foods/plum.jpg",
     nutritionalValues: { calories: 46, protein: 0.7, carbs: 11.4, fiber: 1.4, vitaminC: 9.5 },
   },
   {
@@ -150,7 +132,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7],
-    image: "/images/foods/sour-cherry.jpg",
     nutritionalValues: { calories: 50, protein: 1.0, carbs: 12.2, fiber: 1.6, vitaminC: 10 },
   },
   {
@@ -158,7 +139,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [8, 9, 10],
-    image: "/images/foods/fig.jpg",
     nutritionalValues: { calories: 74, protein: 0.8, carbs: 19.2, fiber: 2.9, vitaminC: 2 },
   },
   {
@@ -166,7 +146,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer", "autumn"],
     months: [7, 8, 9, 10],
-    image: "/images/foods/grape.jpg",
     nutritionalValues: { calories: 69, protein: 0.7, carbs: 18.1, fiber: 0.9, vitaminC: 3.2 },
   },
   {
@@ -174,7 +153,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/melon.jpg",
     nutritionalValues: { calories: 36, protein: 0.5, carbs: 9.1, fiber: 0.8, vitaminC: 18 },
   },
   {
@@ -182,7 +160,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [9, 10, 11, 12],
-    image: "/images/foods/quince.jpg",
     nutritionalValues: { calories: 57, protein: 0.4, carbs: 15.3, fiber: 1.9, vitaminC: 15 },
   },
   {
@@ -190,7 +167,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7],
-    image: "/images/foods/mulberry.jpg",
     nutritionalValues: { calories: 43, protein: 1.4, carbs: 9.8, fiber: 1.7, vitaminC: 36.4 },
   },
   {
@@ -198,7 +174,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [7, 8, 9],
-    image: "/images/foods/blackberry.jpg",
     nutritionalValues: { calories: 43, protein: 1.4, carbs: 9.6, fiber: 5.3, vitaminC: 21 },
   },
   {
@@ -206,7 +181,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/raspberry.jpg",
     nutritionalValues: { calories: 52, protein: 1.2, carbs: 11.9, fiber: 6.5, vitaminC: 26.2 },
   },
   {
@@ -214,7 +188,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [7, 8],
-    image: "/images/foods/blueberry.jpg",
     nutritionalValues: { calories: 57, protein: 0.7, carbs: 14.5, fiber: 2.4, vitaminC: 9.7 },
   },
   {
@@ -222,7 +195,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/kiwi.jpg",
     nutritionalValues: { calories: 61, protein: 1.1, carbs: 14.7, fiber: 3.0, vitaminC: 92.7 },
   },
   {
@@ -230,7 +202,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["spring", "autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3, 4],
-    image: "/images/foods/lemon.jpg",
     nutritionalValues: { calories: 29, protein: 1.1, carbs: 9.3, fiber: 2.8, vitaminC: 53 },
   },
   {
@@ -238,7 +209,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/grapefruit.jpg",
     nutritionalValues: { calories: 42, protein: 0.8, carbs: 10.7, fiber: 1.6, vitaminC: 31.2 },
   },
   {
@@ -246,7 +216,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["spring", "autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3, 4],
-    image: "/images/foods/banana.jpg",
     nutritionalValues: { calories: 89, protein: 1.1, carbs: 22.8, fiber: 2.6, vitaminC: 8.7 },
   },
   {
@@ -254,7 +223,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/avocado.jpg",
     nutritionalValues: { calories: 160, protein: 2.0, carbs: 8.5, fiber: 6.7, vitaminC: 10 },
   },
   {
@@ -262,7 +230,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [10, 11, 12],
-    image: "/images/foods/persimmon.jpg",
     nutritionalValues: { calories: 70, protein: 0.6, carbs: 18.6, fiber: 3.6, vitaminC: 7.5 },
   },
   {
@@ -270,7 +237,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn"],
     months: [10, 11, 12],
-    image: "/images/foods/medlar.jpg",
     nutritionalValues: { calories: 47, protein: 0.5, carbs: 10.6, fiber: 10.2, vitaminC: 0.3 },
   },
   {
@@ -278,7 +244,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1],
-    image: "/images/foods/chestnut.jpg",
     nutritionalValues: { calories: 196, protein: 1.6, carbs: 44.2, fiber: 8.1, vitaminC: 40.2 },
   },
   {
@@ -286,7 +251,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["spring"],
     months: [4, 5, 6],
-    image: "/images/foods/loquat.jpg",
     nutritionalValues: { calories: 47, protein: 0.4, carbs: 12.1, fiber: 1.7, vitaminC: 1 },
   },
   {
@@ -294,7 +258,6 @@ export const foodsBase: FoodBase[] = [
     category: "fruit",
     seasons: ["summer"],
     months: [8, 9],
-    image: "/images/foods/cornelian-cherry.jpg",
     nutritionalValues: { calories: 44, protein: 1.0, carbs: 10.0, fiber: 1.5, vitaminC: 50 },
   },
   {
@@ -302,7 +265,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [5, 6, 7, 8, 9],
-    image: "/images/foods/cucumber.jpg",
     nutritionalValues: { calories: 15, protein: 0.7, carbs: 3.6, fiber: 0.5, vitaminC: 2.8 },
   },
   {
@@ -310,7 +272,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/eggplant.jpg",
     nutritionalValues: { calories: 25, protein: 1.0, carbs: 5.9, fiber: 3.0, vitaminC: 2.2 },
   },
   {
@@ -318,7 +279,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [6, 7, 8, 9],
-    image: "/images/foods/green-bean.jpg",
     nutritionalValues: { calories: 31, protein: 1.8, carbs: 7.0, fiber: 2.7, vitaminC: 12.2 },
   },
   {
@@ -326,7 +286,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring"],
     months: [4, 5, 6],
-    image: "/images/foods/pea.jpg",
     nutritionalValues: { calories: 81, protein: 5.4, carbs: 14.5, fiber: 5.1, vitaminC: 40 },
   },
   {
@@ -334,7 +293,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring"],
     months: [3, 4, 5],
-    image: "/images/foods/broad-bean.jpg",
     nutritionalValues: { calories: 72, protein: 5.6, carbs: 11.7, fiber: 4.2, vitaminC: 33 },
   },
   {
@@ -342,7 +300,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [7, 8, 9],
-    image: "/images/foods/okra.jpg",
     nutritionalValues: { calories: 33, protein: 1.9, carbs: 7.5, fiber: 3.2, vitaminC: 23 },
   },
   {
@@ -350,7 +307,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [7, 8, 9],
-    image: "/images/foods/corn.jpg",
     nutritionalValues: { calories: 86, protein: 3.3, carbs: 19.0, fiber: 2.0, vitaminC: 6.8 },
   },
   {
@@ -358,7 +314,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [7, 8, 9],
-    image: "/images/foods/black-eyed-pea.jpg",
     nutritionalValues: { calories: 44, protein: 3.3, carbs: 9.5, fiber: 3.0, vitaminC: 33 },
   },
   {
@@ -366,7 +321,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3],
-    image: "/images/foods/carrot.jpg",
     nutritionalValues: { calories: 41, protein: 0.9, carbs: 9.6, fiber: 2.8, vitaminC: 5.9 },
   },
   {
@@ -374,7 +328,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer", "autumn"],
     months: [6, 7, 8, 9, 10],
-    image: "/images/foods/potato.jpg",
     nutritionalValues: { calories: 77, protein: 2.0, carbs: 17.5, fiber: 2.2, vitaminC: 19.7 },
   },
   {
@@ -382,7 +335,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer", "autumn"],
     months: [7, 8, 9, 10],
-    image: "/images/foods/onion.jpg",
     nutritionalValues: { calories: 40, protein: 1.1, carbs: 9.3, fiber: 1.7, vitaminC: 7.4 },
   },
   {
@@ -390,7 +342,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [5, 6, 7, 8],
-    image: "/images/foods/garlic.jpg",
     nutritionalValues: { calories: 149, protein: 6.4, carbs: 33.1, fiber: 2.1, vitaminC: 31.2 },
   },
   {
@@ -398,7 +349,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring"],
     months: [2, 3, 4, 5],
-    image: "/images/foods/spring-onion.jpg",
     nutritionalValues: { calories: 32, protein: 1.8, carbs: 7.3, fiber: 2.6, vitaminC: 18.8 },
   },
   {
@@ -406,7 +356,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "winter"],
     months: [11, 12, 1, 2, 3, 4],
-    image: "/images/foods/lettuce.jpg",
     nutritionalValues: { calories: 15, protein: 1.4, carbs: 2.9, fiber: 1.3, vitaminC: 9.2 },
   },
   {
@@ -414,7 +363,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3, 4, 5],
-    image: "/images/foods/arugula.jpg",
     nutritionalValues: { calories: 25, protein: 2.6, carbs: 3.7, fiber: 1.6, vitaminC: 15 },
   },
   {
@@ -422,7 +370,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["summer"],
     months: [5, 6, 7, 8, 9],
-    image: "/images/foods/purslane.jpg",
     nutritionalValues: { calories: 20, protein: 2.0, carbs: 3.4, fiber: 1.0, vitaminC: 21 },
   },
   {
@@ -430,7 +377,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3, 4],
-    image: "/images/foods/chard.jpg",
     nutritionalValues: { calories: 19, protein: 1.8, carbs: 3.7, fiber: 1.6, vitaminC: 30 },
   },
   {
@@ -438,7 +384,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3],
-    image: "/images/foods/cabbage.jpg",
     nutritionalValues: { calories: 25, protein: 1.3, carbs: 5.8, fiber: 2.5, vitaminC: 36.6 },
   },
   {
@@ -446,7 +391,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3],
-    image: "/images/foods/cauliflower.jpg",
     nutritionalValues: { calories: 25, protein: 1.9, carbs: 5.0, fiber: 2.0, vitaminC: 48.2 },
   },
   {
@@ -454,7 +398,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3],
-    image: "/images/foods/celeriac.jpg",
     nutritionalValues: { calories: 42, protein: 1.5, carbs: 9.2, fiber: 1.8, vitaminC: 8 },
   },
   {
@@ -462,7 +405,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3],
-    image: "/images/foods/beet.jpg",
     nutritionalValues: { calories: 43, protein: 1.6, carbs: 9.6, fiber: 2.8, vitaminC: 4.9 },
   },
   {
@@ -470,7 +412,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "winter"],
     months: [11, 12, 1, 2, 3, 4],
-    image: "/images/foods/radish.jpg",
     nutritionalValues: { calories: 16, protein: 0.7, carbs: 3.4, fiber: 1.6, vitaminC: 14.8 },
   },
   {
@@ -478,7 +419,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/turnip.jpg",
     nutritionalValues: { calories: 28, protein: 0.9, carbs: 6.4, fiber: 1.8, vitaminC: 21 },
   },
   {
@@ -486,7 +426,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["autumn"],
     months: [9, 10, 11, 12],
-    image: "/images/foods/pumpkin.jpg",
     nutritionalValues: { calories: 26, protein: 1.0, carbs: 6.5, fiber: 0.5, vitaminC: 9 },
   },
   {
@@ -494,7 +433,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring"],
     months: [3, 4, 5],
-    image: "/images/foods/asparagus.jpg",
     nutritionalValues: { calories: 20, protein: 2.2, carbs: 3.9, fiber: 2.1, vitaminC: 5.6 },
   },
   {
@@ -502,7 +440,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "autumn", "winter"],
     months: [10, 11, 12, 1, 2, 3, 4, 5],
-    image: "/images/foods/parsley.jpg",
     nutritionalValues: { calories: 36, protein: 3.0, carbs: 6.3, fiber: 3.3, vitaminC: 133 },
   },
   {
@@ -510,7 +447,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "winter"],
     months: [11, 12, 1, 2, 3, 4, 5],
-    image: "/images/foods/dill.jpg",
     nutritionalValues: { calories: 43, protein: 3.5, carbs: 7.0, fiber: 2.1, vitaminC: 85 },
   },
   {
@@ -518,7 +454,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "summer", "autumn"],
     months: [4, 5, 6, 7, 8, 9, 10],
-    image: "/images/foods/mint.jpg",
     nutritionalValues: { calories: 44, protein: 3.3, carbs: 8.4, fiber: 6.8, vitaminC: 13.3 },
   },
   {
@@ -526,7 +461,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["spring", "winter"],
     months: [11, 12, 1, 2, 3, 4],
-    image: "/images/foods/garden-cress.jpg",
     nutritionalValues: { calories: 32, protein: 2.6, carbs: 5.5, fiber: 1.1, vitaminC: 69 },
   },
   {
@@ -534,7 +468,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["winter"],
     months: [11, 12, 1, 2],
-    image: "/images/foods/brussels-sprouts.jpg",
     nutritionalValues: { calories: 43, protein: 3.4, carbs: 9.0, fiber: 3.8, vitaminC: 85 },
   },
   {
@@ -542,7 +475,6 @@ export const foodsBase: FoodBase[] = [
     category: "vegetable",
     seasons: ["winter"],
     months: [11, 12, 1, 2, 3],
-    image: "/images/foods/collard.jpg",
     nutritionalValues: { calories: 32, protein: 3.0, carbs: 5.4, fiber: 4.0, vitaminC: 35.3 },
   },
 ];

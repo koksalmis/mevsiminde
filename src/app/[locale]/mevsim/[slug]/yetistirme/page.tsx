@@ -8,6 +8,7 @@ import { foodSymbol } from "@/lib/food-symbols";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RegionalCalendar from "@/components/growing/RegionalCalendar";
 import type { GrowingPlace } from "@/types";
+import FoodImage from "@/components/ui/FoodImage";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -105,8 +106,8 @@ export default async function GrowingPage({ params }: PageProps) {
           </nav>
 
           <header className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-            <div className="flex aspect-square w-20 shrink-0 items-center justify-center rounded-2xl bg-mint text-5xl md:w-40 md:text-7xl" aria-hidden>
-              {foodSymbol(food.id)}
+            <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-2xl bg-mint md:w-40">
+              <FoodImage id={food.id} name={food.name} sizes="(min-width: 768px) 160px, 80px" emojiClassName="text-5xl md:text-7xl" priority />
             </div>
             <div>
               <p className="text-sm font-medium text-forest">Yetiştirme rehberi · {guide.lifespan}</p>

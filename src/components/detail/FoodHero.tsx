@@ -1,10 +1,11 @@
 import { useTranslations } from "next-intl";
 import AddToList from "@/components/planner/AddToList";
-import { foodSymbol } from "@/lib/food-symbols";
+import { foodImageCredit } from "@/lib/food-images";
 import SeasonBadge from "@/components/ui/SeasonBadge";
 import SeasonReminder from "./SeasonReminder";
 import { seasonStartMonths } from "@/lib/season";
 import type { Food } from "@/types";
+import FoodImage from "@/components/ui/FoodImage";
 
 interface FoodHeroProps {
   food: Food;
@@ -12,6 +13,7 @@ interface FoodHeroProps {
 
 export default function FoodHero({ food }: FoodHeroProps) {
   const tMonths = useTranslations("months");
+  const credit = foodImageCredit(food.id);
 
   const monthRange = food.months
     .map((m) => tMonths(String(m) as "1"))
@@ -19,11 +21,33 @@ export default function FoodHero({ food }: FoodHeroProps) {
 
   return (
     <div className="flex flex-col lg:flex-row lg:gap-12">
-      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mint lg:aspect-square lg:w-1/2">
-        <div className="flex h-full w-full items-center justify-center text-8xl lg:text-9xl">
-          {foodSymbol(food.id)}
+      <figure className="w-full lg:w-1/2">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mint lg:aspect-square">
+          <FoodImage
+            id={food.id}
+            name={food.name}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            emojiClassName="text-8xl lg:text-9xl"
+            priority
+          />
         </div>
-      </div>
+        {credit && (
+          <figcaption className="mt-2 text-xs text-stone">
+            Fotoğraf:{" "}
+            <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-forest">
+              {credit.author}
+            </a>
+            {" · "}
+            {credit.licenseUrl ? (
+              <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-forest">
+                {credit.license}
+              </a>
+            ) : (
+              credit.license
+            )}
+          </figcaption>
+        )}
+      </figure>
 
       <div className="mt-6 flex flex-col lg:mt-0 lg:flex-1 lg:justify-center">
         <div className="flex flex-wrap gap-2">
