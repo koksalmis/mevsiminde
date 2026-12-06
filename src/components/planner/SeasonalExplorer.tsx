@@ -103,7 +103,8 @@ export default function SeasonalExplorer() {
         <p role="status" className="mt-3 break-words text-xs text-stone">{error || copyError || shareMessage}</p>
         {!!suggestions.length && <div className="mt-5 border-t border-sand pt-5">
           <h3 className="flex items-center gap-2 text-sm font-semibold text-bark"><ChefHat size={17} className="text-forest"/> Listenle neler pişer?</h3>
-          <ul className="mt-3 space-y-3">{suggestions.map(({ dish, missing }) => <li key={dish.id} className="text-sm"><span className="font-medium text-bark">{dish.name}</span><span className="text-xs text-stone"> · {dish.type}</span><span className="block text-xs text-stone">{missing.length ? `Bir de ${missing.map(nameOf).join(", ")} alırsan tamam` : "Mevsim malzemeleri listende"}</span></li>)}</ul>
+          <ul className="mt-3 space-y-3">{suggestions.map(({ dish, missing }) => <li key={dish.id} className="text-sm"><Link href={`/tarifler/${dish.id}`} className="font-medium text-bark underline decoration-sand underline-offset-4 hover:text-forest">{dish.name}</Link><span className="text-xs text-stone"> · {dish.type}</span><span className="block text-xs text-stone">{missing.length ? `Bir de ${missing.map(nameOf).join(", ")} alırsan tamam` : "Mevsim malzemeleri listende"}</span></li>)}</ul>
+          <Link href="/tarifler?liste=1" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-forest hover:underline">Listenle yapılabilecek tüm tarifler →</Link>
         </div>}
       </aside>
     </div>

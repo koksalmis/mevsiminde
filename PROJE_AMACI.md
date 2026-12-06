@@ -33,7 +33,7 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 | 3 | Vitamin ve mineraller | ✅ Var: 66 ürün için USDA FoodData Central'dan 10 vitamin/mineral, Türk Gıda Kodeksi NRV'sine göre % ve "kaynağı/yüksek" etiketleri | Muşmula ve kızılcık için USDA'da veri yok (TürKomp'tan eklenebilir) |
 | 4 | Tohumdan ürüne | ✅ Var: `/mevsim/[slug]/yetistirme` sayfasında her aşama için kodla çizilmiş görsel (68 ürün, bitki tipine göre) | Çizimler sade/şematik; ileride illüstratör ya da gerçek fotoğrafla güçlendirilebilir |
 | 5 | Evde yetiştirme sayfası | ✅ Var: `/evde-yetistir` (yer, zorluk, kategori ve ile göre "bu ay ekilebilir" filtresi) | — |
-| 6 | Yemek önerileri | 🟡 Kısmen var | `src/data/dishes/tr.ts` ve "Ne pişirsem?" var. Tarif detayı (malzeme, adımlar) ve "sağlıklı" vurgusu genişletilebilir |
+| 6 | Yemek önerileri | ✅ Var: `/tarifler` (tür, bu ay mevsiminde, listemdekilerle filtreleri) ve `/tarifler/[id]`: 55 tarif, malzeme, adım, püf noktası, "daha hafif" önerisi, mevsim malzemelerinin USDA besin katkısı | Tariflere gerçek yemek fotoğrafı yok (kapak ürün fotoğraflarından) |
 
 ## Neyi çözüyor
 
@@ -67,11 +67,13 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 
 ## Yön ve sıradaki adımlar
 
-Şu ana kadar: mevsim gezgini, ürün detayları, alışveriş listesi + paylaşma, "Ne pişirsem?", hasat takvimi (`/takvim`), blog, 68 ürün ve bölgeye göre yetiştirme rehberleri.
+Şu ana kadar: mevsim gezgini, ürün detayları, alışveriş listesi + paylaşma, "Ne pişirsem?", hasat takvimi (`/takvim`), blog, 68 ürün, bölgeye göre yetiştirme rehberleri ve aşama çizimleri, USDA vitamin/mineral verisi, `/evde-yetistir` ve 55 tariflik `/tarifler`. Altı hedefin hepsi temel düzeyde karşılandı.
 
 Açık işler (altı hedefe göre):
-- **Hedef 6:** Yemekleri tarif detayı ve sağlık notlarıyla zenginleştirmek.
-- Yetiştirme takvimlerinin doğrulanması, daha fazla blog yazısı.
+- Hedef 3: muşmula ve kızılcık için TürKomp'tan vitamin/mineral verisi.
+- Hedef 4: aşama çizimlerini illüstratör işi ya da gerçek fotoğrafla güçlendirmek; yetiştirme takvimlerinin doğrulanması.
+- Hedef 6: daha fazla tarif (her ürün için en az bir), tarif fotoğrafları.
+- Zayıf ürün fotoğraflarının değiştirilmesi, daha fazla blog yazısı.
 
 ## Claude için çalışma notları
 
