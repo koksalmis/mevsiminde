@@ -41,6 +41,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tarifler" className="text-sm text-stone transition-colors hover:text-forest">
+                  Tarifler
+                </Link>
+              </li>
+              <li>
                 <Link href="/evde-yetistir" className="text-sm text-stone transition-colors hover:text-forest">
                   Evde yetiştir
                 </Link>
