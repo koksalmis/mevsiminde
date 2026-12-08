@@ -1,10 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Clock, Leaf, ShoppingBasket, Users, X } from "lucide-react";
+import { Clock, Leaf, Users, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import BlogCover from "@/components/blog/BlogCover";
-import { useShopping } from "@/components/planner/ShoppingProvider";
 import { cn } from "@/lib/utils";
 import type { DishType } from "@/data/dishes/tr";
 import type { Month } from "@/types";
@@ -50,11 +49,9 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 export default function RecipeExplorer({ items, currentMonth }: { items: RecipeItem[]; currentMonth: Month }) {
   const params = useSearchParams();
-  const { ids: list } = useShopping();
 
   const type = TYPES.find((t) => t.value === params.get("tur")) ?? null;
   const nowOnly = params.get("simdi") === "1";
-  const listOnly = params.get("liste") === "1";
 
   function update(values: Record<string, string | null>) {
     const next = new URLSearchParams(params.toString());
@@ -65,13 +62,9 @@ export default function RecipeExplorer({ items, currentMonth }: { items: RecipeI
   const filtered = items.filter((item) => {
     if (type && item.type !== type.label) return false;
     if (nowOnly && !item.months.includes(currentMonth)) return false;
-    if (listOnly) {
-      const matched = item.foods.filter((id) => list.includes(id)).length;
-      if (!matched || item.foods.length - matched > 1) return false;
-    }
     return true;
   });
-  const anyFilter = type || nowOnly || listOnly;
+  const anyFilter = type || nowOnly;
 
   return (
     <div className="mt-8 md:mt-10">
@@ -79,9 +72,6 @@ export default function RecipeExplorer({ items, currentMonth }: { items: RecipeI
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-hide md:mx-0 md:flex-wrap md:px-0">
           <Chip active={nowOnly} onClick={() => update({ simdi: nowOnly ? null : "1" })}>
             <Leaf size={15} aria-hidden /> Bu ay mevsiminde
-          </Chip>
-          <Chip active={listOnly} onClick={() => update({ liste: listOnly ? null : "1" })}>
-            <ShoppingBasket size={15} aria-hidden /> Listemdekilerle
           </Chip>
         </div>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-hide md:mx-0 md:flex-wrap md:px-0">
@@ -101,7 +91,7 @@ export default function RecipeExplorer({ items, currentMonth }: { items: RecipeI
         {anyFilter && (
           <button
             type="button"
-            onClick={() => update({ tur: null, simdi: null, liste: null })}
+            onClick={() => update({ tur: null, simdi: null })}
             className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-forest hover:underline"
           >
             <X size={15} aria-hidden /> Filtreleri temizle
@@ -109,12 +99,7 @@ export default function RecipeExplorer({ items, currentMonth }: { items: RecipeI
         )}
       </div>
 
-      {listOnly && !list.length ? (
-        <p className="mt-6 rounded-3xl bg-white p-6 text-sm leading-relaxed text-stone shadow-sm">
-          Alışveriş listen boş. <Link href="/mevsim" className="font-medium text-forest underline">Mevsim takviminden</Link> ürün ekle,
-          listendekilerle yapabileceğin yemekler burada görünsün.
-        </p>
-      ) : filtered.length === 0 ? (
+      {filtered.length === 0 ? (
         <p className="mt-6 rounded-3xl bg-white p-6 text-sm text-stone shadow-sm">Bu filtrelere uyan tarif yok.</p>
       ) : (
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

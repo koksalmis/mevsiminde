@@ -5,8 +5,7 @@ import { Link } from "@/i18n/navigation";
 import BlogCover from "@/components/blog/BlogCover";
 import FoodImage from "@/components/ui/FoodImage";
 import SectionHeading from "@/components/ui/SectionHeading";
-import AddIngredients from "@/components/recipes/AddIngredients";
-import { formatMinutes, getAllDishes, getDishById, getDishesForFood, getDishFoods, getDishMonths, getDishNutrition, totalMinutes } from "@/lib/dishes";
+import { formatMinutes, getAllDishes, getDishById, getDishesForFood, getDishMonths, getDishNutrition, totalMinutes } from "@/lib/dishes";
 import { getRecipe } from "@/lib/recipes";
 import { formatMonthRanges } from "@/lib/growing";
 import { getAllFoods } from "@/lib/foods";
@@ -50,7 +49,6 @@ export default async function RecipePage({ params }: PageProps) {
   const { dish, recipe } = data;
 
   const foods = getAllFoods("tr");
-  const dishFoods = getDishFoods(dish);
   const season = formatMonthRanges(getDishMonths(dish), (m) => MONTHS[m - 1]);
   const nutrition = getDishNutrition(dish);
   const related = dish.foods
@@ -150,7 +148,6 @@ export default async function RecipePage({ params }: PageProps) {
                     );
                   })}
                 </ul>
-                <AddIngredients ids={dishFoods.map((f) => f.id)} className="mt-5" />
               </div>
             </section>
 

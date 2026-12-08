@@ -68,8 +68,6 @@ Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın. Var
 - Ana sayfa Türkiye saatine göre güncel ayın ürünlerini, mevsime yeni girenleri ve takvimde son ayındaki ürünleri gösterir.
 - `/tr/mevsim?ay=10` bir ayı, `?mevsim=autumn` bir mevsimi açar. `kategori=fruit|vegetable` ve `q` arama parametreleri paylaşılabilir.
 - Ay ve mevsim alternatif takvim seçimleridir; birini seçmek diğerini temizler.
-- Kartlardaki ve detay sayfasındaki “Listeme ekle” düğmesi alışveriş listesini tarayıcının yerel depolamasında saklar. Üyelik ve sunucuya veri gönderimi gerekmez.
-- `?liste=1` kayıtlı ürünleri gösterir. Liste cihazlar arasında eşitlenmez; “Listeyi kopyala” ile metin olarak taşınabilir.
 - Hasat takvimi genel bir rehberdir; bölge ve hava koşulları farklılık yaratabilir.
 
 ## Komutlar
