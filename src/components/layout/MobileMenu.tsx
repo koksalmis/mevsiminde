@@ -32,7 +32,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     { href: "/tarifler", label: "Tarifler" },
     { href: "/evde-yetistir", label: "Evde yetiştir" },
     { href: "/blog", label: t("blog") },
-    { href: "/mevsim?liste=1", label: "Alışveriş listem" },
   ] as const;
 
   return (

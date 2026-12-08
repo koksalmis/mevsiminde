@@ -1,4 +1,4 @@
-import { ArrowRight, ShoppingBasket, Sprout } from "lucide-react";
+import { ArrowRight, Sprout } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getFoodsByMonth } from "@/lib/foods";
 import { getCurrentMonth } from "@/lib/utils";
@@ -34,9 +34,6 @@ export default function HeroSection() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href={`/mevsim?ay=${month}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-forest px-6 text-sm font-medium text-white hover:bg-forest-light">
               Bu ay ne yemeli? <ArrowRight size={18} />
-            </Link>
-            <Link href="/mevsim?liste=1" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-sand bg-white px-5 text-sm font-medium text-forest hover:bg-mint">
-              <ShoppingBasket size={18} />Listemi hazırla
             </Link>
           </div>
           <div className="mt-7 space-y-1.5 text-sm">

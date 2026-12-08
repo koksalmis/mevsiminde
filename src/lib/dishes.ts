@@ -59,26 +59,3 @@ export function getDishNutrition(dish: Dish, perFood = 3): DishNutrition[] {
     .map((food) => ({ food, nutrients: getMicronutrients(food.nutritionalValues).filter((n) => n.level).slice(0, perFood) }))
     .filter((item) => item.nutrients.length > 0);
 }
-
-export interface DishSuggestion {
-  dish: Dish;
-  /** Yemeğin listede olmayan mevsim malzemeleri. */
-  missing: string[];
-}
-
-/**
- * Alışveriş listesindeki ürünlerle yapılabilecek yemekler.
- * Önce eksiği olmayanlar, sonra listeden en çok malzeme kullananlar gelir.
- */
-export function getDishSuggestions(listIds: string[], limit = 4): DishSuggestion[] {
-  return dishesTr
-    .map((dish) => ({
-      dish,
-      matched: dish.foods.filter((id) => listIds.includes(id)).length,
-      missing: dish.foods.filter((id) => !listIds.includes(id)),
-    }))
-    .filter((item) => item.matched > 0 && item.missing.length <= 1)
-    .sort((a, b) => a.missing.length - b.missing.length || b.matched - a.matched)
-    .slice(0, limit)
-    .map(({ dish, missing }) => ({ dish, missing }));
-}

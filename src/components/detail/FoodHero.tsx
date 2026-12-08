@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import AddToList from "@/components/planner/AddToList";
 import { foodImageCredit } from "@/lib/food-images";
 import SeasonBadge from "@/components/ui/SeasonBadge";
 import SeasonReminder from "./SeasonReminder";
@@ -60,7 +59,6 @@ export default function FoodHero({ food }: FoodHeroProps) {
         </h1>
         <p className="mt-3 text-sm text-stone">{monthRange}</p>
         <p className="mt-4 text-[17px] leading-relaxed text-stone">{food.description}</p>
-        <div className="mt-6"><AddToList id={food.id} name={food.name} /></div>
         <SeasonReminder
           name={food.name}
           slug={food.slug}

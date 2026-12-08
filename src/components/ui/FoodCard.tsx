@@ -1,7 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import type { Food } from "@/types";
-import AddToList from "@/components/planner/AddToList";
 import FoodImage from "@/components/ui/FoodImage";
 import SeasonBadge from "./SeasonBadge";
 import { cn } from "@/lib/utils";
@@ -59,8 +58,6 @@ export default function FoodCard({ food, variant = "full", className }: FoodCard
           </p>
         </div>
       </Link>
-      {/* Linkin dışında, fotoğrafın sağ alt köşesinde (fotoğraf yüksekliği = 1.25 × kart genişliği). */}
-      <AddToList id={food.id} name={food.name} variant="icon" className="absolute right-3 top-[calc(125cqw-3.5rem)]" />
     </article>
   );
 }

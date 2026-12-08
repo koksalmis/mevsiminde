@@ -33,20 +33,20 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 | 3 | Vitamin ve mineraller | ✅ Var: 66 ürün için USDA FoodData Central'dan 10 vitamin/mineral, Türk Gıda Kodeksi NRV'sine göre % ve "kaynağı/yüksek" etiketleri | Muşmula ve kızılcık için USDA'da veri yok (TürKomp'tan eklenebilir) |
 | 4 | Tohumdan ürüne | ✅ Var: `/mevsim/[slug]/yetistirme` sayfasında her aşama için kodla çizilmiş görsel (68 ürün, bitki tipine göre) | Çizimler sade/şematik; ileride illüstratör ya da gerçek fotoğrafla güçlendirilebilir |
 | 5 | Evde yetiştirme sayfası | ✅ Var: `/evde-yetistir` (yer, zorluk, kategori ve ile göre "bu ay ekilebilir" filtresi) | — |
-| 6 | Yemek önerileri | ✅ Var: `/tarifler` (tür, bu ay mevsiminde, listemdekilerle filtreleri) ve `/tarifler/[id]`: 55 tarif, malzeme, adım, püf noktası, "daha hafif" önerisi, mevsim malzemelerinin USDA besin katkısı | Tariflere gerçek yemek fotoğrafı yok (kapak ürün fotoğraflarından) |
+| 6 | Yemek önerileri | ✅ Var: `/tarifler` (tür ve bu ay mevsiminde filtreleri) ve `/tarifler/[id]`: 55 tarif, malzeme, adım, püf noktası, "daha hafif" önerisi, mevsim malzemelerinin USDA besin katkısı | Tariflere gerçek yemek fotoğrafı yok (kapak ürün fotoğraflarından) |
 
 ## Neyi çözüyor
 
 - **Mevsim bilgisi dağınık ve genel.** Türkiye'ye özgü, ay ay, tek bakışta anlaşılır bir kaynak.
 - **"Taze olanı nasıl seçerim?"** Pazarcı gözüyle seçim ve saklama ipuçları.
 - **"Bu bana ne faydası var?"** Somut vitamin ve mineral içeriği.
-- **Alışverişten mutfağa köprü.** Alışveriş listesi → "Ne pişirsem?" önerileri.
+- **Pazardan mutfağa köprü.** Mevsimdeki ürünlerden tarif önerileri.
 - **"Ben de yetiştirebilir miyim?"** Evde yetiştirmeye uygunluk, aşama aşama yetiştirme. Ekim takvimi bölgeye göre değişir: 81 il iklim bölgelerine bağlı.
 
 ## Ürün ilkeleri (karar verirken bunlara bak)
 
 - **Türkçe ve Türkiye odaklı.** Arayüz, içerik, URL parametreleri, commit mesajları Türkçe. Saat, ay, mevsim hep Türkiye saatine göre.
-- **Üyeliksiz ve gizlilik dostu.** Hesap yok, sunucu yok, takip yok. Liste ve konum seçimi cihazda (`localStorage`) kalır; konum cihazdan çıkmaz.
+- **Üyeliksiz ve gizlilik dostu.** Hesap yok, sunucu yok, takip yok. Konum seçimi cihazda (`localStorage`) kalır; konum cihazdan çıkmaz.
 - **Basit ve hızlı.** Veritabanı/API yok; içerik TypeScript dosyalarında, sayfalar statik üretilir. Gereksiz bağımlılık ekleme.
 - **Mobil uyumlu (responsive) olmak zorunlu.** Kullanıcı büyük ihtimalle pazarda, telefonda. Her sayfa ve bileşen önce telefon için (≈360 px genişlik) tasarlanır, sonra tablet ve masaüstüne genişletilir (Tailwind `md:`, `lg:`). Kurallar:
   - Yatay kaydırma olmamalı; tablolar ve takvimler telefona sığmalı ya da kendi içinde kaydırılabilmeli.
@@ -54,7 +54,7 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
   - Yazılar telefonda okunur boyutta (gövde metni en az 14–16 px).
   - Görseller `next/image` ile, doğru `sizes` değeriyle; mobilde gereksiz büyük görsel indirilmemeli.
   - Yeni bir sayfa veya bileşen, telefon genişliğinde kontrol edilmeden bitmiş sayılmaz.
-- **Paylaşılabilir.** Filtreler ve listeler URL ile paylaşılabilir (`?ay=`, `?paylas=`).
+- **Paylaşılabilir.** Filtreler URL ile paylaşılabilir (`?ay=`, `?mevsim=`).
 - **Sıcak, sade ton.** Doğal renk paleti (forest, sage, cream…), samimi ama bilgili bir dil; reklam/clickbait havası yok.
 - **Dürüst içerik.** Yetiştirme rehberleri taslaktır, uzman onaylı değildir; belirsizlik varsa not olarak göster, kesinmiş gibi sunma.
 
@@ -67,7 +67,7 @@ Her meyve ve sebze için kullanıcı şunları öğrenebilmeli:
 
 ## Yön ve sıradaki adımlar
 
-Şu ana kadar: mevsim gezgini, ürün detayları, alışveriş listesi + paylaşma, "Ne pişirsem?", hasat takvimi (`/takvim`), blog, 68 ürün, bölgeye göre yetiştirme rehberleri ve aşama çizimleri, USDA vitamin/mineral verisi, `/evde-yetistir` ve 55 tariflik `/tarifler`. Altı hedefin hepsi temel düzeyde karşılandı.
+Şu ana kadar: mevsim gezgini, ürün detayları, hasat takvimi (`/takvim`), blog, 68 ürün, bölgeye göre yetiştirme rehberleri ve aşama çizimleri, USDA vitamin/mineral verisi, `/evde-yetistir` ve 55 tariflik `/tarifler`. Altı hedefin hepsi temel düzeyde karşılandı.
 
 Açık işler (altı hedefe göre):
 - Hedef 3: muşmula ve kızılcık için TürKomp'tan vitamin/mineral verisi.
